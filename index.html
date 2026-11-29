@@ -1,155 +1,281 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090c">
-<meta name="description" content="FREEARD OFC — Loja de produtos digitais.">
-<title>FREEARD OFC</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--bg:#09090c;--surface:#111115;--surface2:#15151b;--line:rgba(255,255,255,.09);--red:#d91f32;--text:#f4f2f4;--muted:#96919a;--green:#79c9a1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.announcement{min-height:39px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 12px;text-align:center;color:#fff;background:linear-gradient(100deg,#a91527,#d91f32,#a91527);font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.18px}.announcement-seal{width:17px;height:17px;flex:0 0 17px}
-.header-shell{position:sticky;top:0;z-index:20;background:rgba(9,9,12,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}header{max-width:1160px;margin:auto;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;min-width:0}.avatar{width:40px;height:40px;flex:0 0 40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#15151b}.avatar img{width:100%;height:100%;display:block;object-fit:cover}.brand-name{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:14px;font-weight:850;letter-spacing:.1px}.verified-badge{width:16px;height:16px;flex:0 0 16px}.brand-sub{margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:.65px}.header-actions{display:flex;align-items:center;gap:8px}.icon-button,.login-button{width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.11);border-radius:10px;color:#f7f5f6;background:#121216;cursor:pointer}.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-button:hover,.login-button:hover{border-color:rgba(255,255,255,.28);background:#1a1a20}.cart-button{background:var(--red);border-color:var(--red)}.login-button{width:auto;min-width:70px;padding:0 13px;font-size:11px;font-weight:750}
-main{max-width:1160px;margin:auto;padding:24px 16px 38px}.intro{margin:0 2px 17px}.section-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.eyebrow{color:#d8a0a6;font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}.catalog-count{color:var(--muted);font-size:9px;white-space:nowrap}.section-heading h2{margin:0;font-size:clamp(17px,2.5vw,22px);font-weight:850;line-height:1.3;letter-spacing:-.25px;text-transform:uppercase}.section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s}.card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}.image-wrap{position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;background:#17151a;border-bottom:1px solid rgba(255,255,255,.07)}.product-image{width:100%;height:100%;display:block;object-fit:cover}.image-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:10px;text-align:center;background:radial-gradient(circle at 50% 40%,#29151b,#111115 75%)}.image-placeholder[hidden]{display:none}.placeholder-symbol{font-size:23px}.image-placeholder strong{font-size:11px;overflow-wrap:anywhere}.image-placeholder small{color:#c7a4a8;font-size:9px}.info{padding:10px 11px 11px;display:flex;flex-direction:column;min-height:158px}.name{min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;color:#eeeaf0}.price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}.old{color:#85818a;font-size:9px;text-decoration:line-through}.discount{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;color:var(--green);background:rgba(39,139,94,.10);border:1px solid rgba(88,180,135,.24);font-size:8px;font-weight:750}.price{margin-top:2px;color:#f1eef1;font-size:14px;font-weight:800}.pix{margin-top:3px;color:#96919a;font-size:9px}.buttons{display:flex;margin-top:auto;padding-top:11px}.buy{width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;background:var(--red);font-size:10px;font-weight:750;cursor:pointer}.buy svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.status-message{grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px}footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
-@media(max-width:480px){.announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}.announcement-seal{width:16px;height:16px;flex-basis:16px}header{padding:8px 10px}.avatar{width:35px;height:35px;flex-basis:35px}.brand{gap:8px}.brand-name{font-size:12px}.brand-sub{font-size:7px}.header-actions{gap:5px}.icon-button,.login-button{height:35px;min-width:35px;border-radius:9px}.login-button{min-width:56px;font-size:10px;padding:0 8px}.icon-button svg{width:17px;height:17px}main{padding:18px 11px 28px}.products{gap:10px}.info{min-height:151px;padding:9px}.name{font-size:10px;min-height:2.8em}.price-line{margin-top:7px;gap:4px}.old{font-size:8px}.discount{font-size:7px;padding:2px 5px}.price{font-size:13px}.pix{font-size:8px}.buy{min-height:35px;font-size:9px;gap:5px}.buy svg{width:16px;height:16px;flex-basis:16px}.section-heading h2{font-size:16px}}
-@media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.info{min-height:166px;padding:12px}.name{font-size:12px}.old{font-size:10px}.price{font-size:15px}.buy{min-height:38px;font-size:11px}}@media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* Checkout inspirado fielmente nas duas referências enviadas */
-.checkout{position:fixed;inset:0;z-index:1000;display:none;background:#090a0c;color:#f1f1f3;overflow-y:auto;padding-bottom:116px}
-.checkout.active{display:block}.checkout-top{height:92px;padding:24px 28px 16px;border-bottom:1px solid #222328;color:#eee;font-size:14px;display:flex;align-items:flex-end}
-.checkout-content{width:min(100% - 32px,650px);margin:28px auto 30px}.crumb{font-size:14px;color:#92939a;margin-bottom:34px}.crumb span{color:#f2f2f4}.checkout h1{font-size:29px;font-weight:600;margin:0 0 8px;letter-spacing:-.5px}.checkout-lead{font-size:17px;line-height:1.5;color:#92939a;margin:0 0 30px}
-.checkout-panel{border:1px solid #25262b;border-radius:14px;background:#0d0e11;margin-bottom:28px;overflow:hidden}.panel-title{font-size:21px;font-weight:600;padding:27px 29px;border-bottom:1px solid #222328}.pix-choice{margin:28px 29px;padding:23px 20px;min-height:108px;border:2px solid #e6b52d;border-radius:17px;background:rgba(221,174,34,.09);display:flex;align-items:center;gap:17px}.pix-diamond{width:34px;height:34px;flex:none;color:#55c5b5}.pix-choice strong{display:block;font-size:22px;font-weight:500}.pix-choice small{display:block;font-size:17px;color:#888;margin-top:3px}
-.form-fields{padding:0 29px 28px}.form-fields label{display:block;font-size:19px;margin:0 0 12px}.checkout-input{width:100%;height:73px;border:1px solid #292a30;border-radius:14px;background:#0b0c0f;color:#f4f4f5;padding:0 22px;font-size:21px;margin-bottom:29px}.checkout-input::placeholder{color:#777982}.checkout-input:last-child{margin-bottom:0}
-.cart-panel{padding:27px 29px}.cart-title{font-size:21px;margin:0 0 24px}.cart-product{display:flex;align-items:center;gap:15px;padding:15px 0;border-top:1px solid #222328}.cart-thumb{width:68px;height:58px;border-radius:8px;object-fit:cover;background:#191a1f}.cart-product-name{font-size:16px;font-weight:600}.cart-product-price{font-size:15px;color:#aaa;margin-top:5px}.coupon-toggle{width:100%;padding:20px 29px;text-align:left;border:0;border-top:1px solid #222328;background:transparent;color:#e5b42e;font-size:18px;cursor:pointer}.coupon-area{display:none;padding:0 29px 22px;gap:8px}.coupon-area.open{display:flex}.coupon-area input{flex:1;min-width:0;background:#111216;border:1px solid #33343a;border-radius:8px;padding:13px;color:white}.coupon-area button{border:0;border-radius:8px;padding:0 17px;background:#e7b62f;color:#111;font-weight:700}.coupon-msg{padding:0 29px 15px;color:#aaa;font-size:13px}
-.checkout-bottom{position:fixed;z-index:1002;bottom:0;left:0;right:0;background:#0c0d10;border-top:1px solid #292a30;padding:18px max(4%, calc((100% - 650px)/2)) 24px;box-shadow:0 -8px 28px rgba(0,0,0,.35)}.total-line{display:flex;align-items:center;justify-content:space-between;font-size:23px;margin-bottom:23px}.primary-action{height:64px;width:100%;border:0;border-radius:14px;background:#f1f2f7;color:#101116;font-size:23px;font-weight:500;cursor:pointer}.form-error{color:#ff7c84;font-size:14px;margin-top:9px}
-.steps{display:flex;align-items:flex-start;justify-content:center;margin:10px auto 56px;max-width:520px}.step{width:33.333%;position:relative;text-align:center;color:#85868c;font-size:16px}.step:not(:last-child):after{content:"";position:absolute;top:16px;left:calc(50% + 27px);width:calc(100% - 54px);height:3px;background:#34353a}.step.done:not(:last-child):after{background:#27c58b}.step-dot{width:33px;height:33px;border-radius:50%;margin:0 auto 12px;background:#292a2f;color:#090a0c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;position:relative;z-index:1}.step.done .step-dot{background:#27c58b}.step.current{color:#e6b52d}.step.current .step-dot{background:#e6b52d}.payment-panel{padding:30px 29px 36px}.payment-heading{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:600;margin-bottom:35px}.pix-brand{display:flex;align-items:center;gap:12px;font-size:20px}.timer{display:flex;align-items:center;gap:14px;color:#8d8e95;font-size:22px;justify-content:center;margin-bottom:25px}.timer:before,.timer:after{content:"";height:1px;background:#24252a;flex:1}.copy-label{display:flex;align-items:center;gap:15px;margin-bottom:20px}.copy-icon{width:75px;height:75px;border-radius:14px;background:#1b1c21;display:flex;align-items:center;justify-content:center}.copy-text{min-width:0}.copy-text small{display:block;color:#85868c;font-size:19px;margin-bottom:5px}.pix-preview{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f3f3f4;max-width:390px}.copy-button{width:100%;height:80px;background:#f1f2f7;border:0;border-radius:14px;color:#111217;font-size:23px;cursor:pointer}.instructions{text-align:center;color:#92939a;font-size:17px;line-height:1.6;margin:22px 0 30px}.divider-label{display:flex;align-items:center;gap:14px;color:#8e8f95;font-size:18px;margin:24px 0}.divider-label:before,.divider-label:after{content:"";height:1px;background:#25262b;flex:1}.qr-wrap{width:min(330px,100%);margin:0 auto 24px;padding:18px;background:#fff;border-radius:20px;display:flex;justify-content:center;align-items:center;min-height:330px}.qr-wrap img{max-width:100%;height:auto}.qr-wrap canvas{max-width:100%;height:auto}.qr-help{text-align:center;color:#96979d;font-size:16px;line-height:1.5}.payment-bottom{display:flex;align-items:center;gap:20px}.payment-total{min-width:125px}.payment-total small{display:block;color:#96979d;font-size:16px;margin-bottom:7px}.payment-total strong{font-size:26px;color:#e6b52d}.paid-button{height:80px;flex:1;border:1px solid #303137;border-radius:14px;background:#17181d;color:#9b9ca2;font-size:22px;cursor:pointer}.payment-notice{color:#a6a6ad;font-size:13px;text-align:center;line-height:1.5;margin-top:16px}
-@media(max-width:480px){.checkout{padding-bottom:150px}.checkout-top{height:92px;padding:20px 28px 16px}.checkout-content{width:calc(100% - 58px);margin:28px auto}.crumb{font-size:14px;margin-bottom:35px}.checkout h1{font-size:28px}.checkout-lead{font-size:17px;margin-bottom:30px}.panel-title{font-size:21px;padding:27px 29px}.pix-choice{margin:28px 29px;padding:22px 20px;min-height:108px}.pix-choice strong{font-size:22px}.pix-choice small{font-size:17px}.form-fields{padding:0 29px 28px}.form-fields label{font-size:19px}.checkout-input{height:73px;font-size:21px;padding:0 20px;margin-bottom:29px}.cart-panel{padding:27px 29px}.cart-title{font-size:21px}.coupon-toggle{font-size:18px;padding:20px 29px}.checkout-bottom{padding:18px 29px 25px}.total-line{font-size:23px;margin-bottom:23px}.primary-action{height:64px;font-size:23px}.steps{margin:10px auto 56px}.step{font-size:16px}.step-dot{width:33px;height:33px}.payment-panel{padding:30px 29px 36px}.payment-heading{font-size:22px}.timer{font-size:22px}.copy-icon{width:75px;height:75px}.copy-text small{font-size:19px}.pix-preview{font-size:18px}.copy-button{height:80px;font-size:23px}.instructions{font-size:17px}.divider-label{font-size:18px}.qr-wrap{width:min(330px,100%);min-height:0;padding:18px}.qr-help{font-size:16px}.payment-bottom{gap:14px}.payment-total{min-width:130px}.payment-total small{font-size:16px}.payment-total strong{font-size:26px}.paid-button{height:80px;font-size:22px}}
-@media(min-width:700px){.checkout-content{margin-top:35px}.checkout-bottom{padding-left:max(4%,calc((100% - 650px)/2));padding-right:max(4%,calc((100% - 650px)/2))}}
+<!DOCTYPE html>  <html lang="pt-BR">    <head>    
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+<meta name="theme-color" content="#09090c">    
+<meta name="description" content="FREEARD OFC — Loja de produtos digitais.">    
+<title>FREEARD OFC</title>    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>    
+<style>    
+:root{    
+  --bg:#09090c;    
+  --surface:#111115;    
+  --surface-2:#15151b;    
+  --line:rgba(255,255,255,.09);    
+  --red:#d91f32;    
+  --red-hover:#ef2b3e;    
+  --text:#f4f2f4;    
+  --muted:#96919a;    
+  --green:#79c9a1;    
+}    
+*{box-sizing:border-box}    
+html{scroll-behavior:smooth}    
+body{    
+  margin:0;color:var(--text);background:var(--bg);    
+  font-family:Inter,Arial,Helvetica,sans-serif;    
+  -webkit-font-smoothing:antialiased;    
+}    
+button{font:inherit}    
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}  /* Aviso da loja */  
+.announcement{  
+min-height:39px;display:flex;align-items:center;justify-content:center;  
+gap:9px;padding:7px 12px;text-align:center;color:#fff;  
+background:linear-gradient(100deg,#a91527,#d91f32,#a91527);  
+font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.18px;  
+}  
+.announcement-seal{width:17px;height:17px;flex:0 0 17px}  /* Cabeçalho */
+.header-shell{
+position:sticky;top:0;z-index:20;
+background:rgba(9,9,12,.97);
+border-bottom:1px solid var(--line);
+backdrop-filter:blur(14px);
+}
+header{
+max-width:1160px;margin:auto;padding:11px 16px;
+display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+width:40px;height:40px;flex:0 0 40px;border-radius:10px;
+overflow:hidden;border:1px solid var(--line);background:#15151b;
+}
+.avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.brand-name{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:14px;font-weight:850;letter-spacing:.1px}
+.verified-badge{width:16px;height:16px;flex:0 0 16px}
+.brand-sub{margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:.65px}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-button,.login-button{
+width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;
+border:1px solid rgba(255,255,255,.11);border-radius:10px;
+color:#f7f5f6;background:#121216;cursor:pointer;transition:background .18s,border-color .18s;
+}
+.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-button:hover,.login-button:hover{border-color:rgba(255,255,255,.28);background:#1a1a20}
+.cart-button{background:var(--red);border-color:var(--red)}
+.cart-button:hover{background:var(--red-hover);border-color:var(--red-hover)}
+.login-button{width:auto;min-width:70px;padding:0 13px;font-size:11px;font-weight:750}
+
+/* Conteúdo */
+main{max-width:1160px;margin:auto;padding:24px 16px 38px}
+.intro{margin:0 2px 17px}
+.section-topline{
+display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;
+}
+.eyebrow{color:#d8a0a6;font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.catalog-count{color:var(--muted);font-size:9px;white-space:nowrap}
+.section-heading h2{
+margin:0;font-size:clamp(17px,2.5vw,22px);font-weight:850;
+line-height:1.3;letter-spacing:-.25px;text-transform:uppercase;
+}
+.section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
+
+/* Grade de produtos */
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{
+min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);
+border-radius:12px;background:#101014;
+transition:border-color .18s,transform .18s;
+}
+.card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}
+.image-wrap{
+position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;
+background:#17151a;border-bottom:1px solid rgba(255,255,255,.07);
+}
+.product-image{width:100%;height:100%;display:block;object-fit:cover}
+.image-placeholder{
+position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+flex-direction:column;gap:7px;padding:10px;text-align:center;
+background:radial-gradient(circle at 50% 40%,#29151b,#111115 75%);
+}
+.image-placeholder[hidden]{display:none}
+.placeholder-symbol{font-size:23px}
+.image-placeholder strong{font-size:11px;overflow-wrap:anywhere}
+.image-placeholder small{color:#c7a4a8;font-size:9px}
+
+/* Informações */
+.info{padding:10px 11px 11px;display:flex;flex-direction:column;min-height:158px}
+.name{
+min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;
+color:#eeeaf0;
+}
+.price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.old{color:#85818a;font-size:9px;text-decoration:line-through}
+.discount{
+display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;
+color:var(--green);background:rgba(39,139,94,.10);
+border:1px solid rgba(88,180,135,.24);
+font-size:8px;font-weight:750;text-decoration:none;
+}
+.discount svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.price{margin-top:2px;color:#f1eef1;font-size:14px;font-weight:800;letter-spacing:0}
+.pix{margin-top:3px;color:#96919a;font-size:9px}
+
+/* Botão de compra /
+.buttons{display:flex;margin-top:auto;padding-top:11px}
+.buy{
+width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;gap:7px;
+border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;
+background:var(--red);font-size:10px;font-weight:750;letter-spacing:.05px;
+cursor:pointer;transition:background .18s,transform .18s;
+}
+.buy svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.buy:hover{background:var(--red-hover)}
+.buy:active{transform:scale(.985)}
+.status-message{
+grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;
+border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px;
+}
+footer{
+padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;
+border-top:1px solid var(--line);
+}
+@media(max-width:480px){
+.announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}
+.announcement-seal{width:16px;height:16px;flex-basis:16px}
+header{padding:8px 10px}
+.avatar{width:35px;height:35px;flex-basis:35px}
+.brand{gap:8px}
+.brand-name{font-size:12px}.brand-sub{font-size:7px}
+.header-actions{gap:5px}
+.icon-button,.login-button{height:35px;min-width:35px;border-radius:9px}
+.login-button{min-width:56px;font-size:10px;padding:0 8px}
+.icon-button svg{width:17px;height:17px}
+main{padding:18px 11px 28px}
+.products{gap:10px}
+.info{min-height:151px;padding:9px}
+.name{font-size:10px;min-height:2.8em}
+.price-line{margin-top:7px;gap:4px}
+.old{font-size:8px}
+.discount{font-size:7px;padding:2px 5px}
+.price{font-size:13px}
+.pix{font-size:8px}
+.buy{min-height:35px;font-size:9px;gap:5px}
+.buy svg{width:16px;height:16px;flex-basis:16px}
+.section-heading h2{font-size:16px}
+}
+@media(min-width:700px){
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.info{min-height:166px;padding:12px}
+.name{font-size:12px}
+.old{font-size:10px}
+.price{font-size:15px}
+.buy{min-height:38px;font-size:11px}
+}
+@media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){
+,::before,::after{transition:none!important;scroll-behavior:auto!important}
+}
 </style>
-</head>
-<body>
-<div class="announcement"><svg class="announcement-seal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14.4 3l2.5-.2 1.2 2.2 2.2 1.2-.2 2.5.8 2.3-.8 2.4.2 2.5-2.2 1.2-1.2 2.2-2.5-.2-2.4.8-2.4-.8-2.5.2-1.2-2.2-2.2-1.2.2-2.5-.8-2.4.8-2.3-.2-2.5 2.2-1.2 1.2-2.2 2.5.2L12 2.2Z" fill="#fff"/><path d="m8.2 12.1 2.5 2.5 5.2-5.3" fill="none" stroke="#d51b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>VENDEDOR VERIFICADO • TODOS OS XIT SÃO PERMANENTES!<br>SE NÃO FUNCIONAR, REEMBOLSO DO DINHEIRO!</span></div>
-<div class="header-shell"><header><div class="brand"><div class="avatar"><img src="https://i.postimg.cc/9FFyk8pg/Screenshot-2026-11-14-22-33-09-484-com-instagram-android.jpg" alt="FREEARD OFC"></div><div><div class="brand-name">FREEARD OFC <svg class="verified-badge" viewBox="0 0 48 48" aria-label="Verificado"><path d="M24 2 L29 7 L36 5 L39 12 L46 16 L43 24 L46 32 L39 36 L36 43 L29 41 L24 46 L19 41 L12 43 L9 36 L2 32 L5 24 L2 16 L9 12 L12 5 L19 7 Z" fill="#1877F2"/><path d="M14 24 L21 31 L35 17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="brand-sub">LOJA DE PRODUTOS DIGITAIS</div></div></div><div class="header-actions"><button class="icon-button" type="button" aria-label="Pesquisar" onclick="searchNotice()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button class="icon-button cart-button" type="button" aria-label="Carrinho" onclick="cartNotice()"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg></button><button class="login-button" type="button" onclick="alert('Área de login em breve!')">Entrar</button></div></header></div>
-<main><div class="intro"><div class="section-topline"><span class="eyebrow">FREEARD OFC · LOJA OFICIAL</span><span class="catalog-count">Produtos digitais</span></div><div class="section-heading"><h2>👇 ANDROID HS SAFE PARA PRINCIPAL 👇</h2><p>Confira os produtos disponíveis e escolha o seu.</p><div class="section-mark"></div></div></div><section class="products" id="products" aria-live="polite"><div class="status-message">Carregando produtos...</div></section></main>
-<footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>
 
-<!-- ETAPA 1: carrinho e dados do comprador -->
-<section class="checkout" id="checkoutCart" aria-label="Carrinho de compras">
- <div class="checkout-top">dhzintv</div>
- <div class="checkout-content">
-  <div class="crumb">Início&nbsp; › &nbsp;<span>Carrinho</span></div>
-  <h1>Carrinho de compras</h1>
-  <p class="checkout-lead">Nesta página, você encontra os produtos adicionados ao seu carrinho.</p>
-  <div class="checkout-panel">
-   <div class="panel-title">Informações de pagamento</div>
-   <div class="pix-choice"><svg class="pix-diamond" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M12 2h5l6 6-6 6h-5L6 8zm11 11 6-6 6 6-6 6zm-11 1h5l6 6-6 6h-5l-6-6zm17 6 6 6-6 6-6-6zM6 25l6-6 6 6-6 6z"/></svg><div><strong>Pix</strong><small>Aprovação imediata</small></div></div>
-   <div class="form-fields">
-    <label for="customerEmail">E-mail para entrega</label><input class="checkout-input" id="customerEmail" type="email" placeholder="Digite seu e-mail" autocomplete="email">
-    <label for="confirmEmail">Confirme o e-mail</label><input class="checkout-input" id="confirmEmail" type="email" placeholder="Digite novamente seu e-mail" autocomplete="email">
-    <div id="formError" class="form-error" role="alert"></div>
-   </div>
-  </div>
-  <div class="checkout-panel cart-panel">
-   <div class="cart-title">Produtos no carrinho <span style="color:#85868c;font-size:15px" id="cartCount">1 item</span></div>
-   <div class="cart-product"><img id="cartImage" class="cart-thumb" alt="" hidden><div><div class="cart-product-name" id="cartProductName">Produto selecionado</div><div class="cart-product-price" id="cartProductPrice"></div></div></div>
-  </div>
- </div>
- <div class="checkout-bottom">
-  <button class="coupon-toggle" type="button" onclick="toggleCoupon()">◇ &nbsp;Aplicar cupom de desconto</button>
-  <div class="coupon-area" id="couponArea"><input id="couponCode" placeholder="Código do cupom"><button type="button" onclick="applyCoupon()">Aplicar</button></div><div class="coupon-msg" id="couponMsg"></div>
-  <div class="total-line"><span>Total</span><span id="cartTotal">R$ 0,00</span></div>
-  <button class="primary-action" type="button" onclick="generatePayment()">Gerar pagamento</button>
- </div>
-</section>
-
-<!-- ETAPA 2: pagamento Pix -->
-<section class="checkout" id="checkoutPayment" aria-label="Pagamento Pix">
- <div class="checkout-top">dhzintv</div>
- <div class="checkout-content">
-  <div class="steps"><div class="step done"><div class="step-dot">✓</div>Pedido Criado</div><div class="step current"><div class="step-dot"></div>Pagamento</div><div class="step"><div class="step-dot"></div>Entrega</div></div>
-  <div class="checkout-panel payment-panel">
-   <div class="payment-heading"><span>Pague com Pix</span><span class="pix-brand"><svg class="pix-diamond" viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M12 2h5l6 6-6 6h-5L6 8zm11 11 6-6 6 6-6 6zm-11 1h5l6 6-6 6h-5l-6-6zm17 6 6 6-6 6-6-6zM6 25l6-6 6 6-6 6z"/></svg>Pix</span></div>
-   <div class="timer" id="pixTimer">23:59:26</div>
-   <div class="copy-label"><div class="copy-icon"><svg class="pix-diamond" viewBox="0 0 40 40"><path fill="currentColor" d="M12 2h5l6 6-6 6h-5L6 8zm11 11 6-6 6 6-6 6zm-11 1h5l6 6-6 6h-5l-6-6zm17 6 6 6-6 6-6-6zM6 25l6-6 6 6-6 6z"/></svg></div><div class="copy-text"><small>Pix Copia e Cola</small><div class="pix-preview" id="pixPreview">Código Pix será gerado</div></div></div>
-   <textarea id="pixPayload" readonly style="position:absolute;left:-9999px"></textarea>
-   <button class="copy-button" type="button" onclick="copyPix()">▢ &nbsp; Copiar código PIX</button>
-   <div class="instructions">Abra o app do <b>seu banco &gt; Pix &gt; Pix copia e cola</b> e cole o código</div>
-   <div class="divider-label">Ou escaneie o QR code</div>
-   <div class="qr-wrap" id="pixQr"><span style="color:#111">Gerando QR Code…</span></div>
-   <div class="qr-help">Abra a câmera ou o app do banco e escaneie o QR Code para pagar</div>
-   <div class="payment-notice">Depois de pagar, aguarde a confirmação do vendedor para receber seu produto.</div>
-  </div>
- </div>
- <div class="checkout-bottom payment-bottom"><div class="payment-total"><small>Total a pagar</small><strong id="paymentAmount">R$ 0,00</strong></div><button class="paid-button" type="button" onclick="paidNotice()">Já paguei</button></div>
-</section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-const SUPABASE_URL='https://uvmlovadmbyiuvjogepv.supabase.co';
-const SUPABASE_KEY='sb_publishable_4eUg8dwrnmVZCcCQiEANvA_DgXwvOST';
-const PIX_KEY='28bc4051-cfa1-4c65-b083-4f5baf8c62d1';
-const PIX_NAME='GABRIEL AUGUSTO';
-const PIX_CITY='SANTA LUZIA';
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let selectedProduct=null,checkoutAmount=0,currentPixPayload='',couponApplied=false;
-function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function formatPrice(value){const n=Number(value);return Number.isFinite(n)?n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Consulte';}
+</head>    
+<body>  <div class="announcement">    
+  <svg class="announcement-seal" viewBox="0 0 24 24" aria-hidden="true">    
+    <path d="M12 2.2 14.4 3l2.5-.2 1.2 2.2 2.2 1.2-.2 2.5.8 2.3-.8 2.4.2 2.5-2.2 1.2-1.2 2.2-2.5-.2-2.4.8-2.4-.8-2.5.2-1.2-2.2-2.2-1.2.2-2.5-.8-2.4.8-2.3-.2-2.5 2.2-1.2 1.2-2.2 2.5.2L12 2.2Z" fill="#fff"/>    
+    <path d="m8.2 12.1 2.5 2.5 5.2-5.3" fill="none" stroke="#d51b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>    
+  </svg>    
+  <span>VENDEDOR VERIFICADO • TODOS OS XIT SÃO PERMANENTES!<br>SE NÃO FUNCIONAR, REEMBOLSO DO DINHEIRO!</span>    
+</div>  <div class="header-shell">    
+<header>    
+  <div class="brand">    
+    <div class="avatar">    
+      <img src="https://i.postimg.cc/9FFyk8pg/Screenshot-2026-11-14-22-33-09-484-com-instagram-android.jpg" alt="FREEARD OFC">    
+    </div>    
+    <div>    
+      <div class="brand-name">FREEARD OFC    
+        <svg class="verified-badge" viewBox="0 0 48 48" aria-label="Verificado">    
+          <path d="M24 2 L29 7 L36 5 L39 12 L46 16 L43 24 L46 32 L39 36 L36 43 L29 41 L24 46 L19 41 L12 43 L9 36 L2 32 L5 24 L2 16 L9 12 L12 5 L19 7 Z" fill="#1877F2"/>    
+          <path d="M14 24 L21 31 L35 17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>    
+        </svg>    
+      </div>    
+      <div class="brand-sub">LOJA DE PRODUTOS DIGITAIS</div>    
+    </div>    
+  </div>    
+  <div class="header-actions">    
+    <button class="icon-button" type="button" aria-label="Pesquisar" onclick="searchNotice()">    
+      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>    
+    </button>    
+    <button class="icon-button cart-button" type="button" aria-label="Carrinho" onclick="cartNotice()">    
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg>    
+    </button>    
+    <button class="login-button" type="button" onclick="alert('Área de login em breve!')">Entrar</button>    
+  </div>    
+</header>    
+</div>  <main>    
+  <div class="intro">    
+    <div class="section-topline">    
+      <span class="eyebrow">FREEARD OFC · LOJA OFICIAL</span>    
+      <span class="catalog-count">Produtos digitais</span>    
+    </div>    
+    <div class="section-heading">    
+      <h2>👇 ANDROID HS SAFE PARA PRINCIPAL 👇</h2>    
+      <p>Confira os produtos disponíveis e escolha o seu.</p>    
+      <div class="section-mark"></div>    
+    </div>    
+  </div>    
+  <section class="products" id="products" aria-live="polite">    
+    <div class="status-message">Carregando produtos...</div>    
+  </section>    
+</main>    
+<footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>  <script>    
+const SUPABASE_URL = 'https://uvmlovadmbyiuvjogepv.supabase.co';    
+const SUPABASE_KEY = 'sb_publishable_4eUg8dwrnmVZCcCQiEANvA_DgXwvOST';    
+const PIX_URL = 'https://nubank.com.br/cobrar/3d51nu/6b099831-ee8a-412b-8c7b-4e7ea8e34379';    
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);    function escapeHTML(value){
+return String(value ?? '').replace(/[&<>"']/g, char => ({
+'&':'&','<':'<','>':'>','"':'"',"'":'''
+}[char]));
+}
+function formatPrice(value){
+const number=Number(value);
+if(!Number.isFinite(number)) return 'Consulte';
+return number.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+function openPix(){window.location.href=PIX_URL}
 function searchNotice(){alert('A pesquisa será disponibilizada em breve!')}
-function cartNotice(){alert('Escolha um produto e toque em Comprar agora para abrir o carrinho.')}
-function renderProduct(p){
- const price=Number(p.price),promo=p.promo_price==null?null:Number(p.promo_price),hasPromo=Number.isFinite(promo)&&promo>0&&Number.isFinite(price)&&promo<price;
- const name=escapeHTML(p.name),img=p.image_url?`<div class="image-wrap"><img class="product-image" src="${escapeHTML(p.image_url)}" alt="${name}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="image-placeholder" hidden><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>`:`<div class="image-wrap"><div class="image-placeholder"><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>`;
- const priceLine=hasPromo?`<div class="price-line"><span class="old">${formatPrice(price)}</span><span class="discount">${Math.round((1-promo/price)*100)}% OFF</span></div>`:`<div class="price-line"><span class="old" style="visibility:hidden">R$ 0,00</span></div>`;
- const amount=hasPromo?promo:price;
- return `<article class="card">${img}<div class="info"><div class="name">${name}</div>${priceLine}<div class="price">${formatPrice(amount)}</div><div class="pix">À vista no Pix</div><div class="buttons"><button class="buy" type="button" data-product-id="${escapeHTML(p.id)}">Comprar agora</button></div></div></article>`;
+function cartNotice(){alert('O carrinho visual está pronto. A integração das funções do carrinho ainda precisa ser feita.')}
+
+function renderProduct(product){
+const price=Number(product.price);
+const promo=product.promo_price==null?null:Number(product.promo_price);
+const hasPromo=Number.isFinite(promo)&&promo>0&&Number.isFinite(price)&&promo<price;
+const name=escapeHTML(product.name);
+const image=product.image_url?     <div class="image-wrap">     <img class="product-image" src="${escapeHTML(product.image_url)}" alt="${name}" loading="lazy"     onerror="this.hidden=true;this.nextElementSibling.hidden=false">     <div class="image-placeholder" hidden><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div>     </div>:     <div class="image-wrap"><div class="image-placeholder"><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>;
+
+const priceLine=hasPromo?     <div class="price-line">     <span class="old">${formatPrice(price)}</span>     <span class="discount">     <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 3h7M6 1l3 2-3 2M10 9H3M6 7l-3 2 3 2"/></svg>     ${Math.round((1-promo/price)*100)}% OFF     </span>     </div>:<div class="price-line"><span class="old" style="visibility:hidden">R$ 0,00</span></div>;
+
+return      <article class="card">     ${image}     <div class="info">     <div class="name">${name}</div>     ${priceLine}     <div class="price">${formatPrice(hasPromo?promo:price)}</div>     <div class="pix">À vista no Pix</div>     <div class="buttons">     <button class="buy" type="button" onclick="openPix()">     <svg viewBox="0 0 24 24" aria-hidden="true">     <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>     <path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/>     </svg>     Comprar agora     </button>     </div>     </div>     </article>;
 }
-function openCheckout(product){
- selectedProduct=product;checkoutAmount=Number(product.promo_price)>0&&Number(product.promo_price)<Number(product.price)?Number(product.promo_price):Number(product.price);couponApplied=false;
- document.getElementById('couponCode').value='';document.getElementById('couponMsg').textContent='';document.getElementById('formError').textContent='';
- document.getElementById('cartProductName').textContent=product.name;document.getElementById('cartProductPrice').textContent=formatPrice(checkoutAmount);document.getElementById('cartTotal').textContent=formatPrice(checkoutAmount);
- const image=document.getElementById('cartImage');if(product.image_url){image.src=product.image_url;image.hidden=false}else{image.hidden=true}
- document.getElementById('checkoutPayment').classList.remove('active');document.getElementById('checkoutCart').classList.add('active');document.body.style.overflow='hidden';window.scrollTo(0,0);
-}
-function closeCheckout(){document.getElementById('checkoutCart').classList.remove('active');document.getElementById('checkoutPayment').classList.remove('active');document.body.style.overflow='';}
-function toggleCoupon(){document.getElementById('couponArea').classList.toggle('open')}
-function applyCoupon(){document.getElementById('couponMsg').textContent='Nenhum cupom cadastrado no momento.'}
-function tlv(id,value){const v=String(value);return id+String(v.length).padStart(2,'0')+v}
-function crc16(payload){let crc=0xFFFF;for(let i=0;i<payload.length;i++){crc^=payload.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF;}return crc.toString(16).toUpperCase().padStart(4,'0')}
-function buildPix(amount){
- const merchant=tlv('00','br.gov.bcb.pix')+tlv('01',PIX_KEY);
- const account=tlv('26',merchant);
- const additional=tlv('05','***');
- const base=tlv('00','01')+tlv('01','11')+account+tlv('52','0000')+tlv('53','986')+tlv('54',Number(amount).toFixed(2))+tlv('58','BR')+tlv('59',PIX_NAME)+tlv('60',PIX_CITY)+tlv('62',additional)+'6304';
- return base+crc16(base);
-}
-function generatePayment(){
- const email=document.getElementById('customerEmail').value.trim(),confirm=document.getElementById('confirmEmail').value.trim(),error=document.getElementById('formError');error.textContent='';
- if(!selectedProduct){error.textContent='Selecione um produto novamente.';return}
- if(!email||!confirm){error.textContent='Preencha os dois campos de e-mail.';return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite um e-mail válido.';return}
- if(email.toLowerCase()!==confirm.toLowerCase()){error.textContent='Os e-mails não são iguais. Confira e tente novamente.';return}
- try{
-  currentPixPayload=buildPix(checkoutAmount);document.getElementById('pixPayload').value=currentPixPayload;document.getElementById('pixPreview').textContent=currentPixPayload;
-  document.getElementById('paymentAmount').textContent=formatPrice(checkoutAmount);
-  const qr=document.getElementById('pixQr');qr.innerHTML='';
-  if(window.QRCode){new QRCode(qr,{text:currentPixPayload,width:290,height:290,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
-  else{qr.innerHTML='<span style="color:#111;text-align:center">QR Code indisponível. Use o Pix Copia e Cola.</span>'}
-  document.getElementById('checkoutCart').classList.remove('active');document.getElementById('checkoutPayment').classList.add('active');window.scrollTo(0,0);
- }catch(e){console.error(e);error.textContent='Não foi possível gerar o Pix. Confira a conexão e tente novamente.'}
-}
-async function copyPix(){if(!currentPixPayload)return;try{await navigator.clipboard.writeText(currentPixPayload);alert('Código Pix copiado!')}catch(e){const t=document.getElementById('pixPayload');t.style.position='fixed';t.style.left='0';t.select();document.execCommand('copy');t.style.left='-9999px';alert('Código Pix copiado!')}}
-function paidNotice(){alert('Ainda não recebemos uma confirmação automática do pagamento. Aguarde a confirmação do vendedor antes da entrega.')}
+
 async function loadProducts(){
- const container=document.getElementById('products');
- try{
-  const {data,error}=await supabaseClient.from('products').select('id,name,description,price,image_url,promo_price,published,created_at').eq('published',true).order('created_at',{ascending:true});
-  if(error)throw error;if(!data||!data.length){container.innerHTML='<div class="status-message">Nenhum produto publicado foi encontrado.</div>';return}
-  container.innerHTML=data.map(renderProduct).join('');
-  container.querySelectorAll('[data-product-id]').forEach(button=>button.addEventListener('click',()=>{const product=data.find(p=>String(p.id)===button.dataset.productId);if(product)openCheckout(product)}));
- }catch(error){console.error('Erro ao carregar produtos:',error);container.innerHTML='<div class="status-message">Não foi possível carregar os produtos. Verifique as permissões da tabela no Supabase.</div>'}
+const container=document.getElementById('products');
+const {data,error}=await supabaseClient.from('products')
+.select('id,name,description,price,image_url,promo_price,published,created_at')
+.eq('published',true).order('created_at',{ascending:true});
+
+if(error){
+console.error('Erro ao carregar produtos:',error);
+container.innerHTML='<div class="status-message">Não foi possível carregar os produtos. Verifique as permissões da tabela no Supabase.</div>';
+return;
+}
+if(!data||data.length===0){
+container.innerHTML='<div class="status-message">Nenhum produto publicado foi encontrado.</div>';
+return;
+}
+container.innerHTML=data.map(renderProduct).join('');
 }
 loadProducts();
-</script>
-</body>
+</script>  </body>
+
 </html>
