@@ -66,32 +66,79 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .buy:active{transform:scale(.985)}
 .status-message{grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px}
 footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
-/* Checkout Pix */
-.modal-backdrop{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);overflow-y:auto}
+/* Checkout em duas telas, inspirado nas referências enviadas */
+.modal-backdrop{position:fixed;inset:0;z-index:100;display:none;align-items:stretch;justify-content:center;padding:0;background:#09090c;overflow-y:auto}
 .modal-backdrop.visible{display:flex}
-.checkout-panel{position:relative;width:min(100%,440px);max-height:calc(100vh - 32px);overflow-y:auto;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#111115;box-shadow:0 22px 80px rgba(0,0,0,.55)}
-.close-modal{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:#fff;background:#1b1b21;font-size:20px;cursor:pointer}
+.checkout-panel{position:relative;width:min(100%,720px);min-height:100%;padding:0 0 112px;background:#09090c}
+.close-modal{position:absolute;top:10px;right:12px;z-index:3;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:#fff;background:#1b1b21;font-size:20px;cursor:pointer}
+.checkout-top{padding:24px 20px 18px;border-bottom:1px solid var(--line)}
 .checkout-kicker{color:#d8a0a6;font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
-.checkout-title{margin:7px 38px 5px 0;font-size:20px;font-weight:850}
-.checkout-subtitle{margin:0 0 18px;color:var(--muted);font-size:11px;line-height:1.5}
-.order-summary{padding:13px;margin-bottom:17px;border:1px solid var(--line);border-radius:10px;background:#17171d}
-.summary-label{color:var(--muted);font-size:9px}
-.summary-name{margin-top:5px;font-size:13px;font-weight:750;overflow-wrap:anywhere}
-.summary-price{margin-top:8px;color:#fff;font-size:20px;font-weight:850}
-.field-label{display:block;margin:12px 0 6px;color:#ddd8df;font-size:10px;font-weight:700}
-.email-input{width:100%;height:43px;padding:0 12px;border:1px solid rgba(255,255,255,.13);border-radius:8px;color:#fff;background:#09090c;font-size:12px}
+.checkout-title{margin:7px 42px 5px 0;font-size:21px;font-weight:850}
+.checkout-subtitle{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.checkout-section{margin:18px 16px 0;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:#0e0e12;overflow:hidden}
+.checkout-section-title{padding:19px 18px;border-bottom:1px solid var(--line);font-size:16px;font-weight:800}
+.payment-choice{display:flex;align-items:center;gap:13px;margin:16px 18px;padding:17px 15px;border:2px solid #f2b51c;border-radius:16px;background:rgba(242,181,28,.08)}
+.pix-mark{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:10px;color:#51c7b7;background:rgba(81,199,183,.12);font-size:25px;font-weight:900}
+.payment-choice strong{display:block;font-size:16px;font-weight:750}
+.payment-choice small{display:block;margin-top:3px;color:#96919a;font-size:12px}
+.checkout-fields{padding:0 18px 20px}
+.field-label{display:block;margin:17px 0 8px;color:#e6e2e8;font-size:14px;font-weight:650}
+.email-input{width:100%;height:52px;padding:0 14px;border:1px solid rgba(255,255,255,.10);border-radius:12px;color:#fff;background:#0b0b0f;font-size:15px}
 .email-input::placeholder{color:#716c75}
-.primary-action{width:100%;min-height:44px;margin-top:17px;border:0;border-radius:8px;color:#fff;background:var(--red);font-size:12px;font-weight:800;cursor:pointer}
-.primary-action:hover{background:var(--red-hover)}
-.secondary-action{width:100%;min-height:41px;margin-top:9px;border:1px solid rgba(255,255,255,.14);border-radius:8px;color:#fff;background:#1a1a20;font-size:11px;font-weight:750;cursor:pointer}
-.form-error,.pix-note{margin-top:10px;color:#ff9ba5;font-size:10px;line-height:1.5}
+.cart-section{margin-top:18px}
+.cart-product{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px}
+.cart-product-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.cart-product-price{white-space:nowrap;font-size:14px;font-weight:800}
+.coupon-row{display:flex;align-items:center;gap:11px;padding:17px 18px;border-top:1px solid var(--line);color:#efb82c;font-size:14px;font-weight:650;cursor:pointer}
+.coupon-row span:first-child{font-size:20px}
+.coupon-entry{display:none;padding:0 18px 16px;gap:8px}
+.coupon-entry.visible{display:flex}
+.coupon-entry input{min-width:0;flex:1;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:#fff;background:#09090c}
+.coupon-entry button{padding:0 13px;border:0;border-radius:8px;color:#111;background:#efb82c;font-size:11px;font-weight:800}
+.checkout-bottom{position:fixed;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);padding:13px 16px 18px;border-top:1px solid var(--line);background:rgba(12,12,16,.98);box-shadow:0 -8px 28px rgba(0,0,0,.28)}
+.total-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;font-size:15px}
+.total-row strong{font-size:18px;font-weight:800}
+.primary-action{width:100%;min-height:54px;border:0;border-radius:12px;color:#101014;background:#f1f2f5;font-size:16px;font-weight:750;cursor:pointer}
+.primary-action:hover{background:#fff}
+.secondary-action{width:100%;min-height:45px;margin-top:10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;background:#1a1a20;font-size:12px;font-weight:750;cursor:pointer}
+.form-error,.pix-note{margin:10px 18px;color:#ff9ba5;font-size:11px;line-height:1.5}
 .pix-note{color:var(--muted)}
-.payment-screen{display:none}
-.qr-holder{display:flex;align-items:center;justify-content:center;min-height:220px;margin:12px 0;padding:14px;border-radius:12px;background:#fff}
-#pixQr{display:flex;align-items:center;justify-content:center;min-height:190px;min-width:190px}
+.payment-screen{display:none;padding-bottom:14px}
+.progress-track{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:24px 12px 30px}
+.progress-step{width:31%;text-align:center;color:#85818a;font-size:12px}
+.progress-dot{width:31px;height:31px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#25252b;color:#aaa;font-size:15px;font-weight:800}
+.progress-step.done{color:#aaa}
+.progress-step.done .progress-dot{background:#20c58b;color:#071b13}
+.progress-step.active{color:#efb82c}
+.progress-step.active .progress-dot{background:#efb82c;color:#17130a}
+.progress-line{height:3px;flex:1;margin-top:14px;background:#33333a}
+.progress-line.done{background:#20c58b}
+.progress-line.active{background:linear-gradient(90deg,#efb82c 0%,#393022 100%)}
+.payment-card{margin:0 16px 20px;padding:20px 18px 24px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:#0e0e12}
+.payment-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:17px;font-weight:800}
+.payment-method{display:flex;align-items:center;gap:8px;color:#e9e5eb;font-size:14px}
+.payment-method .pix-mark{width:31px;height:31px;flex-basis:31px;font-size:20px}
+.expiry-row{display:flex;align-items:center;gap:12px;margin:22px 0;color:#85818a;font-size:15px}
+.expiry-row:before,.expiry-row:after{content:"";height:1px;flex:1;background:var(--line)}
+.copy-label{display:flex;align-items:center;gap:12px;margin:20px 0 12px}
+.copy-label .pix-mark{width:49px;height:49px;flex-basis:49px;font-size:27px}
+.copy-label strong{display:block;font-size:14px;font-weight:650}
+.copy-label small{display:block;max-width:100%;margin-top:4px;color:#aaa5ad;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-pix-button{width:100%;min-height:57px;border:0;border-radius:11px;color:#101014;background:#f1f2f5;font-size:15px;font-weight:750;cursor:pointer}
+.copy-instruction{margin:15px 4px 22px;color:#99939c;text-align:center;font-size:12px;line-height:1.6}
+.qr-divider{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#99939c;font-size:13px}
+.qr-divider:before,.qr-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+.qr-holder{display:flex;align-items:center;justify-content:center;width:min(100%,330px);min-height:250px;margin:0 auto;padding:16px;border-radius:13px;background:#fff}
+#pixQr{display:flex;align-items:center;justify-content:center;min-height:220px;min-width:220px}
 #pixQr img,#pixQr canvas{max-width:100%;height:auto}
-.pix-code{width:100%;min-height:95px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:8px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
-.copy-feedback{min-height:16px;margin-top:7px;color:var(--green);font-size:10px}
+.pix-code{width:100%;min-height:82px;margin-top:16px;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:8px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.copy-feedback{min-height:17px;margin-top:7px;color:var(--green);font-size:11px}
+.payment-bottom{display:flex;align-items:center;gap:12px}
+.payment-total{min-width:115px;color:#aaa5ad;font-size:11px}
+.payment-total strong{display:block;margin-top:5px;color:#efb82c;font-size:20px}
+.paid-button{flex:1;min-height:55px;border:1px solid rgba(255,255,255,.13);border-radius:11px;color:#99939c;background:#19191f;font-size:15px;font-weight:750;cursor:pointer}
+@media(max-width:480px){.checkout-top{padding:23px 18px 17px}.checkout-section{margin-left:14px;margin-right:14px}.payment-card{margin-left:14px;margin-right:14px}.checkout-bottom{padding-bottom:calc(15px + env(safe-area-inset-bottom))}.checkout-panel{padding-bottom:125px}}
+
 @media(max-width:480px){
  .announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}
  .announcement-seal{width:16px;height:16px;flex-basis:16px}
@@ -136,35 +183,65 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 </main>
 <footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>
 
-<!-- Janela de checkout -->
+<!-- Checkout em duas etapas -->
 <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" onclick="backdropClose(event)">
  <section class="checkout-panel">
   <button class="close-modal" type="button" aria-label="Fechar" onclick="closeCheckout()">×</button>
   <div id="checkoutFormScreen">
-   <div class="checkout-kicker">Pagamento seguro via Pix</div>
-   <h2 class="checkout-title" id="checkoutTitle">Finalizar compra</h2>
-   <p class="checkout-subtitle">Confira seu produto e informe seu e-mail para continuar.</p>
-   <div class="order-summary"><div class="summary-label">PRODUTO SELECIONADO</div><div class="summary-name" id="selectedProductName">—</div><div class="summary-price" id="selectedProductPrice">—</div></div>
-   <label class="field-label" for="customerEmail">Seu e-mail</label>
-   <input class="email-input" id="customerEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
-   <label class="field-label" for="confirmEmail">Confirme seu e-mail</label>
-   <input class="email-input" id="confirmEmail" type="email" autocomplete="email" placeholder="Digite o e-mail novamente">
+   <div class="checkout-top">
+    <div class="checkout-kicker">FREEARD OFC · FINALIZAR PEDIDO</div>
+    <h2 class="checkout-title" id="checkoutTitle">Carrinho de compras</h2>
+    <p class="checkout-subtitle">Nesta página, você encontra os produtos adicionados ao seu carrinho.</p>
+   </div>
+   <section class="checkout-section">
+    <div class="checkout-section-title">Informações de pagamento</div>
+    <div class="payment-choice"><span class="pix-mark">◆</span><div><strong>Pix</strong><small>Aprovação imediata</small></div></div>
+    <div class="checkout-fields">
+     <label class="field-label" for="customerEmail">E-mail para entrega</label>
+     <input class="email-input" id="customerEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+     <label class="field-label" for="confirmEmail">Confirme o e-mail</label>
+     <input class="email-input" id="confirmEmail" type="email" autocomplete="email" placeholder="Digite o e-mail novamente">
+    </div>
+   </section>
+   <section class="checkout-section cart-section">
+    <div class="checkout-section-title">Produtos no carrinho <span style="margin-left:7px;color:#aaa;font-size:12px;font-weight:500">1 item</span></div>
+    <div class="cart-product"><div class="cart-product-name" id="selectedProductName">—</div><div class="cart-product-price" id="selectedProductPrice">—</div></div>
+    <div class="coupon-row" onclick="toggleCoupon()"><span>◇</span><span>Aplicar cupom de desconto</span></div>
+    <div class="coupon-entry" id="couponEntry"><input id="couponInput" type="text" placeholder="Código do cupom"><button type="button" onclick="applyCoupon()">Aplicar</button></div>
+    <div class="pix-note" id="couponMessage" style="margin:0 18px 14px"></div>
+   </section>
    <div class="form-error" id="formError" role="alert"></div>
-   <button class="primary-action" type="button" onclick="generatePayment()">Gerar pagamento Pix</button>
-   <p class="pix-note">O e-mail é solicitado para contato sobre o pedido. Esta página não envia o e-mail nem registra o pedido em um sistema.</p>
+   <div class="checkout-bottom">
+    <div class="total-row"><span>Total</span><strong id="checkoutTotal">—</strong></div>
+    <button class="primary-action" type="button" onclick="generatePayment()">Gerar pagamento</button>
+   </div>
   </div>
   <div class="payment-screen" id="paymentScreen">
-   <div class="checkout-kicker">Pix gerado para este pedido</div>
-   <h2 class="checkout-title">Pague pelo seu banco</h2>
-   <p class="checkout-subtitle">Abra o aplicativo do seu banco, escolha Pix e escaneie o QR Code abaixo.</p>
-   <div class="order-summary"><div class="summary-label">TOTAL DO PEDIDO</div><div class="summary-name" id="paymentProductName">—</div><div class="summary-price" id="paymentAmount">—</div></div>
-   <div class="qr-holder"><div id="pixQr"></div></div>
-   <label class="field-label" for="pixPayload">Pix Copia e Cola</label>
-   <textarea class="pix-code" id="pixPayload" readonly></textarea>
-   <button class="primary-action" type="button" onclick="copyPix()">Copiar código Pix</button>
-   <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
-   <p class="pix-note">Confira o nome do recebedor e o valor no aplicativo do banco antes de confirmar. O pagamento só estará concluído depois que o banco confirmar a transação.</p>
-   <button class="secondary-action" type="button" onclick="backToCheckout()">Voltar</button>
+   <div class="progress-track">
+    <div class="progress-step done"><div class="progress-dot">✓</div>Pedido Criado</div>
+    <div class="progress-line done"></div>
+    <div class="progress-step active"><div class="progress-dot">2</div>Pagamento</div>
+    <div class="progress-line active"></div>
+    <div class="progress-step"><div class="progress-dot">3</div>Entrega</div>
+   </div>
+   <section class="payment-card">
+    <div class="payment-card-heading"><span>Pague com Pix</span><span class="payment-method"><span class="pix-mark">◆</span>Pix</span></div>
+    <div class="expiry-row"><span id="pixExpiry">23:59:59</span></div>
+    <div class="copy-label"><span class="pix-mark">◆</span><div><strong>Pix Copia e Cola</strong><small id="pixPreview">Código Pix gerado para este pedido</small></div></div>
+    <button class="copy-pix-button" type="button" onclick="copyPix()">▢ &nbsp; Copiar código PIX</button>
+    <p class="copy-instruction">Abra o app do <strong>seu banco &gt; Pix &gt; Pix copia e cola</strong> e cole o código</p>
+    <div class="qr-divider">Ou escaneie o QR code</div>
+    <div class="qr-holder"><div id="pixQr"></div></div>
+    <p class="copy-instruction">Abra a câmera ou o aplicativo do seu banco para escanear o QR Code.</p>
+    <label class="field-label" for="pixPayload">Código Pix completo</label>
+    <textarea class="pix-code" id="pixPayload" readonly></textarea>
+    <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+    <p class="pix-note">Confira o nome do recebedor e o valor no aplicativo do banco antes de confirmar. O pedido só será considerado pago após confirmação real do recebimento.</p>
+   </section>
+   <div class="checkout-bottom payment-bottom">
+    <div class="payment-total">Total a pagar<strong id="paymentAmount">—</strong></div>
+    <button class="paid-button" type="button" onclick="paymentNotice()">Já paguei</button>
+   </div>
   </div>
  </section>
 </div>
@@ -181,6 +258,8 @@ const PIX_RECEIVER_CITY = 'Santa Luzia';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let selectedProduct = null;
 let currentPixPayload = '';
+let couponApplied = false;
+let checkoutTotalAmount = 0;
 
 function escapeHTML(value){
  return String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -204,11 +283,16 @@ function openCheckout(product){
  const amount=productPrice(product);
  if(!Number.isFinite(amount)||amount<=0){alert('Este produto está sem um preço válido. Avise o responsável pela loja.');return;}
  selectedProduct={name:String(product.name||'Produto digital'),amount};
+ checkoutTotalAmount=amount;couponApplied=false;
  document.getElementById('selectedProductName').textContent=selectedProduct.name;
  document.getElementById('selectedProductPrice').textContent=formatPrice(amount);
+ document.getElementById('checkoutTotal').textContent=formatPrice(amount);
  document.getElementById('customerEmail').value='';
  document.getElementById('confirmEmail').value='';
  document.getElementById('formError').textContent='';
+ document.getElementById('couponInput').value='';
+ document.getElementById('couponMessage').textContent='';
+ document.getElementById('couponEntry').classList.remove('visible');
  document.getElementById('checkoutFormScreen').style.display='block';
  document.getElementById('paymentScreen').style.display='none';
  document.getElementById('checkoutModal').classList.add('visible');
@@ -222,6 +306,19 @@ function backdropClose(event){if(event.target.id==='checkoutModal')closeCheckout
 function backToCheckout(){
  document.getElementById('paymentScreen').style.display='none';
  document.getElementById('checkoutFormScreen').style.display='block';
+}
+function toggleCoupon(){
+ document.getElementById('couponEntry').classList.toggle('visible');
+}
+function applyCoupon(){
+ const code=document.getElementById('couponInput').value.trim();
+ const message=document.getElementById('couponMessage');
+ if(!code){message.textContent='Digite um cupom para aplicar.';return;}
+ message.textContent='Não há cupons cadastrados nesta loja ainda. O total não foi alterado.';
+ couponApplied=false;
+}
+function paymentNotice(){
+ alert('Ainda não recebemos uma confirmação automática. Confira o pagamento no Nubank e aguarde a confirmação do vendedor.');
 }
 function tlv(id,value){
  const text=String(value);
@@ -270,11 +367,13 @@ function generatePayment(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){error.textContent='Digite um endereço de e-mail válido.';return;}
  if(email.toLowerCase()!==confirm.toLowerCase()){error.textContent='Os e-mails não são iguais. Confira e tente novamente.';return;}
  try{
-  currentPixPayload=buildPixPayload(selectedProduct.amount);
+  currentPixPayload=buildPixPayload(checkoutTotalAmount);
   document.getElementById('paymentProductName').textContent=selectedProduct.name;
-  document.getElementById('paymentAmount').textContent=formatPrice(selectedProduct.amount);
+  document.getElementById('paymentAmount').textContent=formatPrice(checkoutTotalAmount);
   document.getElementById('pixPayload').value=currentPixPayload;
   document.getElementById('copyFeedback').textContent='';
+  document.getElementById('pixPreview').textContent=currentPixPayload.slice(0,42)+'…';
+  document.getElementById('pixExpiry').textContent='Pix disponível para pagamento';
   const qr=document.getElementById('pixQr');
   qr.innerHTML='';
   if(window.QRCode){
