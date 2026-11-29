@@ -137,9 +137,19 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .payment-total{min-width:115px;color:#aaa5ad;font-size:11px}
 .payment-total strong{display:block;margin-top:5px;color:#efb82c;font-size:20px}
 .paid-button{flex:1;min-height:55px;border:1px solid rgba(255,255,255,.13);border-radius:11px;color:#99939c;background:#19191f;font-size:15px;font-weight:750;cursor:pointer}
-@media(max-width:480px){.checkout-top{padding:23px 18px 17px}.checkout-section{margin-left:14px;margin-right:14px}.payment-card{margin-left:14px;margin-right:14px}.checkout-bottom{padding-bottom:calc(15px + env(safe-area-inset-bottom))}.checkout-panel{padding-bottom:125px}}
+
 
 @media(max-width:480px){
+ /* No celular, o checkout ocupa a tela inteira como nas referências. */
+ .modal-backdrop{padding:0;align-items:stretch}
+ .checkout-panel{width:100%;min-height:100dvh;padding:0 0 calc(132px + env(safe-area-inset-bottom));margin:0;border-radius:0}
+ .checkout-top{padding:24px 18px 17px}
+ .checkout-section{margin-left:14px;margin-right:14px}
+ .payment-card{margin-left:14px;margin-right:14px}
+ .checkout-bottom{width:100%;left:0;transform:none;padding:13px 16px calc(15px + env(safe-area-inset-bottom))}
+ .payment-bottom{padding-top:15px;padding-bottom:calc(15px + env(safe-area-inset-bottom))}
+ .qr-holder{width:min(100%,330px);min-height:250px}
+ #pixQr{min-width:200px;min-height:200px}
  .announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}
  .announcement-seal{width:16px;height:16px;flex-basis:16px}
  header{padding:8px 10px}.avatar{width:35px;height:35px;flex-basis:35px}.brand{gap:8px}
@@ -307,6 +317,7 @@ function backdropClose(event){if(event.target.id==='checkoutModal')closeCheckout
 function backToCheckout(){
  document.getElementById('paymentScreen').style.display='none';
  document.getElementById('checkoutFormScreen').style.display='block';
+ document.getElementById('checkoutModal').scrollTop=0;
 }
 function toggleCoupon(){
  document.getElementById('couponEntry').classList.toggle('visible');
@@ -385,6 +396,7 @@ function generatePayment(){
   }
   document.getElementById('checkoutFormScreen').style.display='none';
   document.getElementById('paymentScreen').style.display='block';
+  document.getElementById('checkoutModal').scrollTop=0;
  }catch(err){
   console.error(err);
   error.textContent='Não foi possível montar o Pix. Confira a configuração da chave Pix.';
