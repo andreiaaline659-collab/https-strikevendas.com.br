@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,6 +8,7 @@
 <meta name="description" content="FREEARD OFC — Loja de produtos digitais.">
 <title>FREEARD OFC</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
   --bg:#09090c;
@@ -29,7 +31,6 @@ body{
 button{font:inherit}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-/* Aviso da loja */
 .announcement{
   min-height:39px;display:flex;align-items:center;justify-content:center;
   gap:9px;padding:7px 12px;text-align:center;color:#fff;
@@ -38,7 +39,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 }
 .announcement-seal{width:17px;height:17px;flex:0 0 17px}
 
-/* Cabeçalho */
 .header-shell{
   position:sticky;top:0;z-index:20;
   background:rgba(9,9,12,.97);
@@ -55,37 +55,52 @@ header{
   overflow:hidden;border:1px solid var(--line);background:#15151b;
 }
 .avatar img{width:100%;height:100%;display:block;object-fit:cover}
-.brand-name{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:14px;font-weight:850;letter-spacing:.1px}
+.brand-name{
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:14px;font-weight:850;letter-spacing:.1px
+}
 .verified-badge{width:16px;height:16px;flex:0 0 16px}
 .brand-sub{margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:.65px}
 .header-actions{display:flex;align-items:center;gap:8px}
 .icon-button,.login-button{
   width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;
   border:1px solid rgba(255,255,255,.11);border-radius:10px;
-  color:#f7f5f6;background:#121216;cursor:pointer;transition:background .18s,border-color .18s;
+  color:#f7f5f6;background:#121216;cursor:pointer;
+  transition:background .18s,border-color .18s;
 }
-.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.icon-button:hover,.login-button:hover{border-color:rgba(255,255,255,.28);background:#1a1a20}
+.icon-button svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+.icon-button:hover,.login-button:hover{
+  border-color:rgba(255,255,255,.28);background:#1a1a20
+}
 .cart-button{background:var(--red);border-color:var(--red)}
 .cart-button:hover{background:var(--red-hover);border-color:var(--red-hover)}
-.login-button{width:auto;min-width:70px;padding:0 13px;font-size:11px;font-weight:750}
+.login-button{
+  width:auto;min-width:70px;padding:0 13px;
+  font-size:11px;font-weight:750
+}
 
-/* Conteúdo */
 main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .intro{margin:0 2px 17px}
 .section-topline{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin-bottom:7px;
 }
-.eyebrow{color:#d8a0a6;font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.eyebrow{
+  color:#d8a0a6;font-size:9px;font-weight:800;
+  letter-spacing:1.1px;text-transform:uppercase
+}
 .catalog-count{color:var(--muted);font-size:9px;white-space:nowrap}
 .section-heading h2{
-  margin:0;font-size:clamp(17px,2.5vw,22px);font-weight:850;
-  line-height:1.3;letter-spacing:-.25px;text-transform:uppercase;
+  margin:0;font-size:clamp(17px,2.5vw,22px);
+  font-weight:850;line-height:1.3;letter-spacing:-.25px;
+  text-transform:uppercase;
 }
 .section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 .section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
 
-/* Grade de produtos */
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .card{
   min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);
@@ -94,13 +109,15 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 }
 .card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}
 .image-wrap{
-  position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;
-  background:#17151a;border-bottom:1px solid rgba(255,255,255,.07);
+  position:relative;width:100%;aspect-ratio:1.78/1;
+  overflow:hidden;background:#17151a;
+  border-bottom:1px solid rgba(255,255,255,.07);
 }
 .product-image{width:100%;height:100%;display:block;object-fit:cover}
 .image-placeholder{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:7px;padding:10px;text-align:center;
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:7px;
+  padding:10px;text-align:center;
   background:radial-gradient(circle at 50% 40%,#29151b,#111115 75%);
 }
 .image-placeholder[hidden]{display:none}
@@ -108,52 +125,69 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .image-placeholder strong{font-size:11px;overflow-wrap:anywhere}
 .image-placeholder small{color:#c7a4a8;font-size:9px}
 
-/* Informações */
-.info{padding:10px 11px 11px;display:flex;flex-direction:column;min-height:158px}
+.info{
+  padding:10px 11px 11px;display:flex;
+  flex-direction:column;min-height:158px
+}
 .name{
   min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
   overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;
   color:#eeeaf0;
 }
-.price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+.price-line{
+  min-height:19px;display:flex;align-items:center;flex-wrap:wrap;
+  gap:6px;margin-top:8px;
+}
 .old{color:#85818a;font-size:9px;text-decoration:line-through}
 .discount{
-  display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;
-  color:var(--green);background:rgba(39,139,94,.10);
+  display:inline-flex;align-items:center;gap:3px;padding:2px 6px;
+  border-radius:5px;color:var(--green);
+  background:rgba(39,139,94,.10);
   border:1px solid rgba(88,180,135,.24);
   font-size:8px;font-weight:750;text-decoration:none;
 }
-.discount svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.discount svg{
+  width:9px;height:9px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
 .price{margin-top:2px;color:#f1eef1;font-size:14px;font-weight:800;letter-spacing:0}
 .pix{margin-top:3px;color:#96919a;font-size:9px}
 
-/* Botão de compra */
 .buttons{display:flex;margin-top:auto;padding-top:11px}
 .buy{
-  width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;gap:7px;
-  border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;
-  background:var(--red);font-size:10px;font-weight:750;letter-spacing:.05px;
-  cursor:pointer;transition:background .18s,transform .18s;
+  width:100%;min-height:36px;display:flex;align-items:center;
+  justify-content:center;gap:7px;
+  border:1px solid rgba(255,255,255,.06);border-radius:7px;
+  color:#fff;background:var(--red);font-size:10px;
+  font-weight:750;letter-spacing:.05px;cursor:pointer;
+  transition:background .18s,transform .18s;
 }
-.buy svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.buy svg{
+  width:17px;height:17px;flex:0 0 17px;fill:none;
+  stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round
+}
 .buy:hover{background:var(--red-hover)}
 .buy:active{transform:scale(.985)}
 .status-message{
-  grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;
-  border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px;
+  grid-column:1/-1;padding:25px 14px;color:var(--muted);
+  text-align:center;border:1px dashed rgba(255,255,255,.15);
+  border-radius:10px;font-size:12px;
 }
 footer{
-  padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;
-  border-top:1px solid var(--line);
+  padding:24px 14px;color:#77727b;text-align:center;
+  font-size:10px;line-height:1.7;border-top:1px solid var(--line);
 }
+
 @media(max-width:480px){
   .announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}
   .announcement-seal{width:16px;height:16px;flex-basis:16px}
   header{padding:8px 10px}
   .avatar{width:35px;height:35px;flex-basis:35px}
   .brand{gap:8px}
-  .brand-name{font-size:12px}.brand-sub{font-size:7px}
+  .brand-name{font-size:12px}
+  .brand-sub{font-size:7px}
   .header-actions{gap:5px}
   .icon-button,.login-button{height:35px;min-width:35px;border-radius:9px}
   .login-button{min-width:56px;font-size:10px;padding:0 8px}
@@ -179,12 +213,15 @@ footer{
   .price{font-size:15px}
   .buy{min-height:38px;font-size:11px}
 }
-@media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){
+  .products{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
 </head>
+
 <body>
 
 <div class="announcement">
@@ -211,6 +248,7 @@ footer{
       <div class="brand-sub">LOJA DE PRODUTOS DIGITAIS</div>
     </div>
   </div>
+
   <div class="header-actions">
     <button class="icon-button" type="button" aria-label="Pesquisar" onclick="searchNotice()">
       <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -235,53 +273,101 @@ footer{
       <div class="section-mark"></div>
     </div>
   </div>
+
   <section class="products" id="products" aria-live="polite">
     <div class="status-message">Carregando produtos...</div>
   </section>
 </main>
+
 <footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>
 
 <script>
 const SUPABASE_URL = 'https://uvmlovadmbyiuvjogepv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_4eUg8dwrnmVZCcCQiEANvA_DgXwvOST';
 const PIX_URL = 'https://nubank.com.br/cobrar/3d51nu/6b099831-ee8a-412b-8c7b-4e7ea8e34379';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 function escapeHTML(value){
   return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&','<':'<','>':'>','"':'"',"'":'''
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
   }[char]));
 }
+
 function formatPrice(value){
   const number=Number(value);
   if(!Number.isFinite(number)) return 'Consulte';
-  return number.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  return number.toLocaleString('pt-BR',{
+    style:'currency',
+    currency:'BRL'
+  });
 }
-function openPix(){window.location.href=PIX_URL}
-function searchNotice(){alert('A pesquisa será disponibilizada em breve!')}
-function cartNotice(){alert('O carrinho visual está pronto. A integração das funções do carrinho ainda precisa ser feita.')}
+
+function openPix(){
+  window.location.href=PIX_URL;
+}
+
+function searchNotice(){
+  alert('A pesquisa será disponibilizada em breve!');
+}
+
+function cartNotice(){
+  alert('O carrinho visual está pronto. A integração das funções do carrinho ainda precisa ser feita.');
+}
 
 function renderProduct(product){
   const price=Number(product.price);
   const promo=product.promo_price==null?null:Number(product.promo_price);
-  const hasPromo=Number.isFinite(promo)&&promo>0&&Number.isFinite(price)&&promo<price;
+
+  const hasPromo=
+    Number.isFinite(promo)&&
+    promo>0&&
+    Number.isFinite(price)&&
+    promo<price;
+
   const name=escapeHTML(product.name);
+
   const image=product.image_url?`
     <div class="image-wrap">
-      <img class="product-image" src="${escapeHTML(product.image_url)}" alt="${name}" loading="lazy"
+      <img class="product-image"
+        src="${escapeHTML(product.image_url)}"
+        alt="${name}"
+        loading="lazy"
         onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-      <div class="image-placeholder" hidden><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div>
+      <div class="image-placeholder" hidden>
+        <span class="placeholder-symbol">⚡</span>
+        <strong>${name}</strong>
+        <small>FREEARD OFC</small>
+      </div>
     </div>`:`
-    <div class="image-wrap"><div class="image-placeholder"><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>`;
+    <div class="image-wrap">
+      <div class="image-placeholder">
+        <span class="placeholder-symbol">⚡</span>
+        <strong>${name}</strong>
+        <small>FREEARD OFC</small>
+      </div>
+    </div>`;
 
   const priceLine=hasPromo?`
     <div class="price-line">
       <span class="old">${formatPrice(price)}</span>
       <span class="discount">
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 3h7M6 1l3 2-3 2M10 9H3M6 7l-3 2 3 2"/></svg>
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2 3h7M6 1l3 2-3 2M10 9H3M6 7l-3 2 3 2"/>
+        </svg>
         ${Math.round((1-promo/price)*100)}% OFF
       </span>
-    </div>`:`<div class="price-line"><span class="old" style="visibility:hidden">R$ 0,00</span></div>`;
+    </div>`:`
+    <div class="price-line">
+      <span class="old" style="visibility:hidden">R$ 0,00</span>
+    </div>`;
 
   return `
     <article class="card">
@@ -294,7 +380,8 @@ function renderProduct(product){
         <div class="buttons">
           <button class="buy" type="button" onclick="openPix()">
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+              <circle cx="9" cy="20" r="1.4"/>
+              <circle cx="18" cy="20" r="1.4"/>
               <path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/>
             </svg>
             Comprar agora
@@ -306,22 +393,46 @@ function renderProduct(product){
 
 async function loadProducts(){
   const container=document.getElementById('products');
-  const {data,error}=await supabaseClient.from('products')
-    .select('id,name,description,price,image_url,promo_price,published,created_at')
-    .eq('published',true).order('created_at',{ascending:true});
 
-  if(error){
-    console.error('Erro ao carregar produtos:',error);
-    container.innerHTML='<div class="status-message">Não foi possível carregar os produtos. Verifique as permissões da tabela no Supabase.</div>';
-    return;
+  try{
+    const {data,error}=await supabaseClient
+      .from('products')
+      .select('id,name,description,price,image_url,promo_price,published,created_at')
+      .eq('published',true)
+      .order('created_at',{ascending:true});
+
+    if(error){
+      console.error('Erro ao carregar produtos:',error);
+      container.innerHTML=`
+        <div class="status-message">
+          Não foi possível carregar os produtos.
+          Verifique as permissões da tabela no Supabase.
+        </div>`;
+      return;
+    }
+
+    if(!data||data.length===0){
+      container.innerHTML=`
+        <div class="status-message">
+          Nenhum produto publicado foi encontrado.
+        </div>`;
+      return;
+    }
+
+    container.innerHTML=data.map(renderProduct).join('');
+
+  }catch(error){
+    console.error('Erro inesperado:',error);
+    container.innerHTML=`
+      <div class="status-message">
+        Ocorreu um erro ao conectar com a loja.
+        Tente atualizar a página.
+      </div>`;
   }
-  if(!data||data.length===0){
-    container.innerHTML='<div class="status-message">Nenhum produto publicado foi encontrado.</div>';
-    return;
-  }
-  container.innerHTML=data.map(renderProduct).join('');
 }
+
 loadProducts();
 </script>
+
 </body>
 </html>
