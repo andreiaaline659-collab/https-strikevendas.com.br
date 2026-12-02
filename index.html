@@ -55,7 +55,7 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .old{color:#85818a;font-size:10px;text-decoration:line-through}
 .offer-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
 .discount{display:inline-flex;align-items:center;padding:2px 6px;border-radius:4px;background:rgba(73,194,139,.12);border:1px solid rgba(73,194,139,.25);color:#63d5a1;font-size:11px;font-weight:750;white-space:nowrap}
-.price{color:#f5f2f4;font-size:20px;font-weight:750;letter-spacing:-.45px}
+.price{color:#f5f2f4;font-size:16px;font-weight:750;letter-spacing:-.3px}
 .pix{margin-top:4px;color:var(--muted);font-size:9px}
 .buttons{display:flex;margin-top:auto;padding-top:11px}
 .buy{width:100%;min-height:37px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:7px;color:#fff;background:var(--red);font-size:10px;font-weight:800;cursor:pointer;transition:background .18s,transform .18s}
@@ -64,12 +64,13 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .buy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .status-message{grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px}
 footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
+
 /* Checkout */
 .modal-backdrop{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:12px;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);overflow-y:auto}
 .modal-backdrop.visible{display:flex}
-.checkout-panel{position:relative;width:min(100%,450px);margin:18px auto 35px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:#101014;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.checkout-panel{position:relative;width:min(100%,450px);max-height:calc(100dvh - 36px);display:flex;flex-direction:column;margin:18px auto 35px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:16px;background:#101014;box-shadow:0 24px 80px rgba(0,0,0,.6)}
 .close-modal{position:absolute;top:13px;right:13px;z-index:5;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:#fff;background:#1b1b21;font-size:20px;cursor:pointer}
-.progress-bar{position:relative;display:flex;align-items:center;justify-content:center;gap:0;padding:22px 20px 12px}
+.progress-bar{position:relative;flex:none;display:flex;align-items:center;justify-content:center;gap:0;padding:22px 20px 12px}
 .progress-step{position:relative;z-index:2;display:flex;flex:1;flex-direction:column;align-items:center;gap:6px}
 .progress-dot{width:23px;height:23px;display:flex;align-items:center;justify-content:center;border:2px solid #3a3a45;border-radius:50%;background:#292930;color:#888;font-size:10px;font-weight:800}
 .progress-step.active .progress-dot{border-color:var(--red);background:var(--red);color:#fff}
@@ -107,9 +108,10 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .qr-box{width:fit-content;margin:0 auto 14px;padding:13px;border-radius:12px;background:#fff}
 #pixQr{display:flex;align-items:center;justify-content:center;min-width:200px;min-height:200px}
 #pixQr img,#pixQr canvas{display:block;max-width:200px;height:auto}
-.pix-copy-row{display:flex;gap:7px;margin-bottom:7px}
-.pix-code{flex:1;min-width:0;min-height:58px;resize:none;padding:9px;border:1px solid var(--line);border-radius:8px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
-.copy-btn{flex:none;padding:0 13px;border:0;border-radius:8px;background:#292930;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.pix-copy-row{display:flex;flex-direction:column;gap:8px;margin-bottom:7px}
+.pix-code{width:100%;min-width:0;min-height:58px;resize:none;padding:9px;border:1px solid var(--line);border-radius:8px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.copy-btn{min-height:43px;flex:none;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:#1b1b21;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.copy-btn:hover{background:#292930}
 .copy-feedback{min-height:17px;margin-bottom:10px;color:var(--green);font-size:10px}
 .order-resume{margin-bottom:14px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#17171d}
 .order-resume-row{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:11px}
@@ -122,7 +124,17 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .how-to-pay{margin-bottom:13px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#17171d}
 .how-to-pay h4{margin:0 0 8px;font-size:11px}
 .how-to-pay ol{margin:0;padding-left:17px;color:var(--muted);font-size:10px;line-height:1.65}
-.waiting-note{margin-top:10px;color:#e5b95e;text-align:center;font-size:10px;line-height:1.5}
+
+/* Só a tela Pix recebe conteúdo rolável e barra fixa inferior.
+   O layout da tela do carrinho permanece igual. */
+#screenPayment.active{display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:0}
+.payment-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:7px 21px 16px}
+.payment-sticky{flex:none;padding:12px 21px 16px;border-top:1px solid rgba(255,255,255,.11);background:rgba(12,12,15,.98);box-shadow:0 -8px 22px rgba(0,0,0,.28)}
+.sticky-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#d4d0d6;font-size:12px}
+.sticky-total strong{color:#fff;font-size:17px;font-weight:850}
+.payment-sticky .primary-btn{min-height:46px;font-size:13px}
+.waiting-note{margin-top:9px;color:#e5b95e;text-align:center;font-size:11px;line-height:1.45}
+.payment-sticky .secondary-btn{margin-top:8px}
 @media(max-width:480px){
  .announcement{font-size:9px;gap:7px;padding:6px 8px}
  header{padding:8px 10px}.avatar{width:35px;height:35px}.brand{gap:8px}
@@ -130,11 +142,22 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
  .icon-button,.login-button{height:35px;min-width:35px}.login-button{min-width:55px;padding:0 8px;font-size:10px}
  main{padding:18px 11px 28px}.products{gap:10px}.info{min-height:151px;padding:9px}
  .name{font-size:10px;min-height:2.8em}.old{font-size:9px}.discount{font-size:10px;padding:2px 5px}
- .price{font-size:18px}.pix{font-size:8px}.buy{min-height:35px;font-size:9px}
- .section-heading h2{font-size:16px}.checkout-panel{margin:7px auto 25px}
+ .price{font-size:14px}.pix{font-size:8px}.buy{min-height:35px;font-size:9px}
+ .section-heading h2{font-size:16px}
+ .modal-backdrop{align-items:stretch;padding:0}
+ .checkout-panel{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
  .checkout-screen{padding:6px 16px 19px}
+ #screenPayment.active{padding:0}
+ .payment-content{padding:7px 16px 16px}
+ .payment-sticky{padding:11px 16px calc(12px + env(safe-area-inset-bottom))}
 }
-@media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.info{min-height:166px;padding:12px}.name{font-size:12px}.price{font-size:21px}.buy{min-height:39px;font-size:11px}}
+@media(min-width:700px){
+ .products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .info{min-height:166px;padding:12px}
+ .name{font-size:12px}
+ .price{font-size:16px}
+ .buy{min-height:39px;font-size:11px}
+}
 @media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -189,23 +212,28 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
    <button class="primary-btn" type="button" id="btnGenerate" onclick="generatePayment()">Continuar para pagamento</button>
   </div>
   <div class="checkout-screen" id="screenPayment">
-   <h2 class="checkout-title">Pague com Pix</h2>
-   <p class="checkout-subtitle">Escaneie o QR Code ou copie o código para pagar no aplicativo do seu banco.</p>
-   <div class="pix-timer" id="pixTimer">24:00:00</div>
-   <div class="qr-box"><div id="pixQr"></div></div>
-   <label class="field-label" for="pixPayload">Pix Copia e Cola</label>
-   <div class="pix-copy-row"><textarea class="pix-code" id="pixPayload" readonly rows="3"></textarea><button class="copy-btn" type="button" onclick="copyPix()">Copiar</button></div>
-   <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
-   <div class="order-resume">
-    <div class="order-resume-row"><span class="order-resume-label">Produto</span><span class="order-resume-value" id="resumeProductName">—</span></div>
-    <div class="order-resume-row"><span class="order-resume-label">E-mail</span><span class="order-resume-value" id="resumeEmail">—</span></div>
-    <div class="order-resume-row"><span class="order-resume-label">Pagamento</span><span class="order-resume-value">Pix</span></div>
-    <div class="order-resume-total"><span>Total do pedido</span><strong id="resumeTotal">—</strong></div>
+   <div class="payment-content">
+    <h2 class="checkout-title">Pague com Pix</h2>
+    <p class="checkout-subtitle">Escaneie o QR Code ou copie o código para pagar no aplicativo do seu banco.</p>
+    <div class="pix-timer" id="pixTimer">24:00:00</div>
+    <div class="qr-box"><div id="pixQr"></div></div>
+    <label class="field-label" for="pixPayload">Pix Copia e Cola</label>
+    <div class="pix-copy-row"><textarea class="pix-code" id="pixPayload" readonly rows="3"></textarea><button class="copy-btn" type="button" onclick="copyPix()">Copiar código Pix</button></div>
+    <div class="copy-feedback" id="copyFeedback" aria-live="polite"></div>
+    <div class="order-resume">
+     <div class="order-resume-row"><span class="order-resume-label">Produto</span><span class="order-resume-value" id="resumeProductName">—</span></div>
+     <div class="order-resume-row"><span class="order-resume-label">E-mail</span><span class="order-resume-value" id="resumeEmail">—</span></div>
+     <div class="order-resume-row"><span class="order-resume-label">Pagamento</span><span class="order-resume-value">Pix</span></div>
+     <div class="order-resume-total"><span>Total do pedido</span><strong id="resumeTotal">—</strong></div>
+    </div>
+    <div class="how-to-pay"><h4>Como pagar</h4><ol><li>Copie o código Pix ou escaneie o QR Code.</li><li>Abra o aplicativo do seu banco e confira o recebedor e o valor.</li><li>Confirme o pagamento somente se os dados estiverem corretos.</li><li>Guarde o comprovante até receber seu produto.</li></ol></div>
    </div>
-   <div class="how-to-pay"><h4>Como pagar</h4><ol><li>Copie o código Pix ou escaneie o QR Code.</li><li>Abra o aplicativo do seu banco e confira o recebedor e o valor.</li><li>Confirme o pagamento somente se os dados estiverem corretos.</li><li>Guarde o comprovante até receber seu produto.</li></ol></div>
-   <button class="primary-btn" type="button" id="btnPaid" onclick="markAsPaid()">Já realizei o pagamento</button>
-   <div class="waiting-note" id="waitingNote" hidden>Este site ainda não está conectado a uma confirmação automática. O botão não confirma o recebimento do dinheiro. Aguarde a conferência do pagamento pelo vendedor.</div>
-   <button class="secondary-btn" type="button" onclick="backToCart()">Voltar ao pedido</button>
+   <div class="payment-sticky">
+    <div class="sticky-total"><span>Total a pagar</span><strong id="stickyTotal">—</strong></div>
+    <button class="primary-btn" type="button" id="btnPaid" onclick="markAsPaid()">Já realizei o pagamento</button>
+    <div class="waiting-note" id="waitingNote" hidden>Este site ainda não está conectado a uma confirmação automática. O botão não confirma o recebimento do dinheiro. Aguarde a conferência do pagamento pelo vendedor.</div>
+    <button class="secondary-btn" type="button" onclick="backToCart()">Voltar ao pedido</button>
+   </div>
   </div>
  </section>
 </div>
@@ -221,6 +249,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let selectedProduct = null;
 let currentPixPayload = '';
 let timerInterval = null;
+let waitingTimeout = null;
 
 function escapeHTML(value){
  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -259,6 +288,7 @@ function closeCheckout(){
  document.getElementById('checkoutModal').classList.remove('visible');
  document.body.classList.remove('modal-open');
  clearInterval(timerInterval);
+ clearTimeout(waitingTimeout);
 }
 function backdropClose(event){if(event.target.id==='checkoutModal')closeCheckout();}
 function showScreen(name){
@@ -274,7 +304,7 @@ function updateProgress(step){
  });
  fill.style.width=step===1?'0%':step===2?'50%':'100%';
 }
-function backToCart(){clearInterval(timerInterval);showScreen('cart');updateProgress(1);}
+function backToCart(){clearInterval(timerInterval);clearTimeout(waitingTimeout);showScreen('cart');updateProgress(1);}
 
 function tlv(id,value){
  const s=String(value),len=new TextEncoder().encode(s).length;
@@ -318,6 +348,7 @@ function generatePayment(){
   document.getElementById('resumeProductName').textContent=selectedProduct.name;
   document.getElementById('resumeEmail').textContent=email;
   document.getElementById('resumeTotal').textContent=formatPrice(selectedProduct.amount);
+  document.getElementById('stickyTotal').textContent=formatPrice(selectedProduct.amount);
   document.getElementById('pixPayload').value=currentPixPayload;
   document.getElementById('copyFeedback').textContent='';
   document.getElementById('waitingNote').hidden=true;
@@ -328,6 +359,7 @@ function generatePayment(){
    new QRCode(qr,{text:currentPixPayload,width:200,height:200,colorDark:'#000000',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   }else{qr.textContent='Use o código Pix Copia e Cola abaixo.';qr.style.color='#111';}
   showScreen('payment');updateProgress(2);startTimer();
+  document.querySelector('.payment-content').scrollTop=0;
  }catch(err){console.error(err);error.textContent='Não foi possível montar o Pix. Confira a chave e os dados do recebedor.';}
 }
 async function copyPix(){
@@ -340,10 +372,14 @@ async function copyPix(){
  }
 }
 function markAsPaid(){
+ const button=document.getElementById('btnPaid');
  document.getElementById('waitingNote').hidden=false;
- document.getElementById('btnPaid').textContent='Aguardando conferência';
- document.getElementById('btnPaid').disabled=true;
- updateProgress(2);
+ button.textContent='Aguarde 5s';
+ button.disabled=true;
+ clearTimeout(waitingTimeout);
+ waitingTimeout=setTimeout(()=>{
+  button.textContent='Aguardando confirmação';
+ },5000);
 }
 
 function renderProduct(product,index){
