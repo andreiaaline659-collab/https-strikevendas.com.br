@@ -1,32 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090c">
-<meta name="description" content="FREEARD OFC — Loja de produtos digitais.">
-<title>FREEARD OFC</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<style>
-:root{
-  --bg:#09090c;
-  --surface:#111115;
-  --surface-2:#15151b;
-  --line:rgba(255,255,255,.09);
-  --red:#d91f32;
-  --red-hover:#ef2b3e;
-  --text:#f4f2f4;
-  --muted:#96919a;
-  --green:#79c9a1;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-body.modal-open{overflow:hidden}
-button,input{font:inherit}
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-
+<!DOCTYPE html>  <html lang="pt-BR">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#09090c">  
+<meta name="description" content="FREEARD OFC — Loja de produtos digitais.">  
+<title>FREEARD OFC</title>  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  
+<style>  
+:root{  
+  --bg:#09090c;  
+  --surface:#111115;  
+  --surface-2:#15151b;  
+  --line:rgba(255,255,255,.09);  
+  --red:#d91f32;  
+  --red-hover:#ef2b3e;  
+  --text:#f4f2f4;  
+  --muted:#96919a;  
+  --green:#79c9a1;  
+}  
+*{box-sizing:border-box}  
+html{scroll-behavior:smooth}  
+body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}  
+body.modal-open{overflow:hidden}  
+button,input{font:inherit}  
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}  /* Announcement + Header (mantidos) */
 .announcement{min-height:39px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 12px;text-align:center;color:#fff;background:linear-gradient(100deg,#a91527,#d91f32,#a91527);font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.18px}
 .announcement-seal{width:17px;height:17px;flex:0 0 17px}
 .header-shell{position:sticky;top:0;z-index:20;background:rgba(9,9,12,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
@@ -53,9 +51,8 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .section-heading h2{margin:0;font-size:clamp(17px,2.5vw,22px);font-weight:850;line-height:1.3;letter-spacing:-.25px;text-transform:uppercase}
 .section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 .section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
-
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s;display:flex;flex-direction:column;cursor:pointer}
+.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s}
 .card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}
 .image-wrap{position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;background:#17151a;border-bottom:1px solid rgba(255,255,255,.07)}
 .product-image{width:100%;height:100%;display:block;object-fit:cover}
@@ -64,36 +61,32 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .placeholder-symbol{font-size:23px}
 .image-placeholder strong{font-size:11px;overflow-wrap:anywhere}
 .image-placeholder small{color:#c7a4a8;font-size:9px}
-
-.info{padding:10px 11px 11px;display:flex;flex-direction:column;flex:1}
+.info{padding:10px 11px 11px;display:flex;flex-direction:column;min-height:158px}
 .name{min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;color:#eeeaf0}
 .price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .old{color:#85818a;font-size:9px;text-decoration:line-through}
 .discount{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;color:var(--green);background:rgba(39,139,94,.10);border:1px solid rgba(88,180,135,.24);font-size:8px;font-weight:750;text-decoration:none}
 .discount svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-
-.price-row-flex{display:flex;align-items:baseline;justify-content:space-between;margin-top:2px}
-.price{color:#f1eef1;font-size:13px;font-weight:800;letter-spacing:0}
-.pix-tag-inline{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:8px}
-.pix-tag-inline svg{width:10px;height:10px;fill:var(--green)}
-
+.price{margin-top:2px;color:#f1eef1;font-size:14px;font-weight:800;letter-spacing:0}
+.pix{margin-top:3px;color:#96919a;font-size:9px}
 .buttons{display:flex;margin-top:auto;padding-top:11px}
-.buy{width:100%;min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;background:var(--red);font-size:10px;font-weight:750;cursor:pointer;transition:background .18s,transform .18s}
-.buy svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.buy{width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;background:var(--red);font-size:10px;font-weight:750;letter-spacing:.05px;cursor:pointer;transition:background .18s,transform .18s}
+.buy svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .buy:hover{background:var(--red-hover)}
+.buy:active{transform:scale(.985)}
 .status-message{grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px}
 footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
 
-/* ========== MODAL / VIEWS ========== */
+/* ========== CHECKOUT (novo modelo) ========== */
 .modal-backdrop{
 position:fixed;inset:0;z-index:100;
 display:none;align-items:flex-start;justify-content:center;
-padding:12px;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+padding:12px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);
 overflow-y:auto;
 }
 .modal-backdrop.visible{display:flex}
 .checkout-panel{
-position:relative;width:min(100%,460px);
+position:relative;width:min(100%,440px);
 margin:20px auto 40px;
 border:1px solid rgba(255,255,255,.10);
 border-radius:16px;background:#0f0f13;
@@ -108,11 +101,7 @@ font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:ce
 }
 .close-modal:hover{background:#25252d}
 
-.breadcrumb{
-padding:16px 20px 0;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-}
-.breadcrumb span{color:#fff}
-
+/* Progress steps */
 .progress-bar{
 display:flex;align-items:center;justify-content:center;
 gap:0;padding:22px 20px 8px;position:relative;
@@ -148,673 +137,641 @@ height:100%;background:linear-gradient(90deg,#2ecc71,var(--red));
 width:0;transition:width .35s ease;
 }
 
-.checkout-screen{padding:12px 20px 24px;display:none}
+/* Screens */
+.checkout-screen{padding:8px 20px 24px;display:none}
 .checkout-screen.active{display:block}
 
 .checkout-title{
-margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.3px;
+margin:0 0 4px;font-size:18px;font-weight:800;letter-spacing:-.3px;
 }
 .checkout-subtitle{
-margin:0 0 16px;color:var(--muted);font-size:11px;line-height:1.45;
+margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.5;
 }
 
-.detail-sold-count{font-size:11px;color:var(--muted);margin-bottom:6px}
-.detail-product-name{font-size:15px;font-weight:800;line-height:1.35;margin-bottom:12px;text-transform:uppercase}
-.detail-img-box{width:100%;aspect-ratio:1.78/1;border-radius:10px;overflow:hidden;background:#17151a;margin-bottom:12px;border:1px solid var(--line)}
-.detail-img-box img{width:100%;height:100%;object-fit:cover;display:block}
-.detail-prices-box{margin-bottom:12px}
-.detail-old-price{font-size:10px;color:var(--muted);text-decoration:line-through;display:block}
-.detail-row-flex{display:flex;align-items:center;gap:8px;margin-top:2px}
-.detail-main-price{font-size:20px;font-weight:850;color:#fff}
-.detail-auto-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:rgba(217,31,50,.12);border:1px solid rgba(217,31,50,.3);border-radius:6px;font-size:9px;font-weight:750;color:#ff8a95}
-.detail-stock-box{background:#15151b;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
-.detail-stock-title{font-size:10px;color:var(--muted);margin-bottom:2px}
-.detail-stock-val{font-size:13px;font-weight:800;color:#fff}
-.qty-selector-row{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#15151b;overflow:hidden;margin-bottom:12px}
-.qty-btn{width:44px;height:42px;background:transparent;border:0;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.qty-btn:hover{background:rgba(255,255,255,.05)}
-.qty-val{flex:1;text-align:center;font-size:13px;font-weight:700}
-.detail-buy-btn{width:100%;height:44px;background:var(--red);color:#fff;border:0;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
-.detail-buy-btn:hover{background:var(--red-hover)}
-.detail-cart-hint{text-align:center;font-size:10px;color:var(--muted);margin-top:8px}
-
+/* Product card inside checkout */
 .cart-product{
 display:flex;gap:12px;padding:12px;
 border:1px solid var(--line);border-radius:12px;
-background:#15151b;margin-bottom:14px;align-items:center;
+background:#15151b;margin-bottom:16px;
 }
-.cart-product-img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#1c1c22;flex-shrink:0}
+.cart-product-img{
+width:64px;height:64px;border-radius:8px;object-fit:cover;
+background:#1c1c22;flex-shrink:0;
+}
 .cart-product-info{flex:1;min-width:0}
-.cart-product-name{font-size:12px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.cart-product-price{margin-top:4px;font-size:13px;font-weight:800;color:#fff}
+.cart-product-name{
+font-size:13px;font-weight:700;line-height:1.35;
+overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.cart-product-meta{margin-top:4px;font-size:11px;color:var(--muted)}
+.cart-product-price{margin-top:6px;font-size:15px;font-weight:800;color:#fff}
 
+/* Payment method */
 .payment-method{
 display:flex;align-items:center;gap:10px;
-padding:11px 14px;border:1px solid rgba(217,31,50,.45);
+padding:12px 14px;border:1px solid rgba(217,31,50,.45);
 border-radius:10px;background:rgba(217,31,50,.08);
-margin-bottom:14px;
+margin-bottom:16px;
 }
 .payment-method-icon{
-width:26px;height:26px;border-radius:6px;
+width:28px;height:28px;border-radius:6px;
 background:var(--red);display:flex;align-items:center;justify-content:center;
-font-size:11px;font-weight:800;color:#fff;
+font-size:14px;font-weight:800;color:#fff;
 }
-.payment-method-text strong{display:block;font-size:12px}
-.payment-method-text span{font-size:10px;color:var(--muted)}
+.payment-method-text strong{display:block;font-size:13px}
+.payment-method-text span{font-size:11px;color:var(--muted)}
 
-.field-group{margin-bottom:10px}
-.field-label{display:block;margin-bottom:5px;font-size:11px;font-weight:700;color:#ddd8df}
+/* Fields */
+.field-group{margin-bottom:12px}
+.field-label{
+display:block;margin-bottom:6px;
+font-size:11px;font-weight:700;color:#ddd8df;
+}
 .email-input{
-width:100%;height:40px;padding:0 12px;
+width:100%;height:44px;padding:0 14px;
 border:1px solid rgba(255,255,255,.12);border-radius:9px;
-color:#fff;background:#09090c;font-size:12px;
+color:#fff;background:#09090c;font-size:13px;
 transition:border-color .2s;
 }
 .email-input:focus{border-color:var(--red);outline:none}
 .email-input::placeholder{color:#5c5862}
-.form-error{margin-top:6px;color:#ff8a95;font-size:10px;min-height:14px}
+.form-error{margin-top:8px;color:#ff8a95;font-size:11px;min-height:16px}
 
+/* Buttons */
 .primary-btn{
-width:100%;min-height:44px;border:0;border-radius:10px;
-color:#fff;background:var(--red);font-size:12px;font-weight:800;
+width:100%;min-height:46px;border:0;border-radius:10px;
+color:#fff;background:var(--red);font-size:13px;font-weight:800;
 cursor:pointer;transition:background .2s,transform .15s;
 display:flex;align-items:center;justify-content:center;gap:8px;
 }
 .primary-btn:hover{background:var(--red-hover)}
+.primary-btn:active{transform:scale(.985)}
 .primary-btn:disabled{opacity:.55;cursor:not-allowed}
+.secondary-btn{
+width:100%;min-height:42px;margin-top:10px;
+border:1px solid rgba(255,255,255,.12);border-radius:10px;
+color:#fff;background:#1a1a20;font-size:12px;font-weight:700;
+cursor:pointer;
+}
+.secondary-btn:hover{background:#22222a}
 
-.pix-timer{text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;letter-spacing:.5px}
-.qr-box{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px;margin:0 auto 12px;width:fit-content}
-#pixQr img,#pixQr canvas{display:block;max-width:170px;height:auto}
+/* Payment screen specifics */
+.pix-timer{
+text-align:center;font-size:13px;font-weight:700;
+color:var(--muted);margin-bottom:14px;letter-spacing:.5px;
+}
+.qr-box{
+display:flex;align-items:center;justify-content:center;
+background:#fff;border-radius:14px;padding:16px;
+margin:0 auto 16px;width:fit-content;
+}
+#pixQr{display:flex;align-items:center;justify-content:center}
+#pixQr img,#pixQr canvas{display:block;max-width:200px;height:auto}
 
-.pix-copy-row{display:flex;gap:6px;margin-bottom:6px}
-.pix-code{flex:1;min-height:42px;resize:none;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.3;overflow:hidden}
-.copy-btn{flex-shrink:0;padding:0 14px;border:0;border-radius:9px;background:#1a1a20;color:#fff;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.pix-copy-row{
+display:flex;gap:8px;margin-bottom:8px;
+}
+.pix-code{
+flex:1;min-height:48px;resize:none;padding:10px 12px;
+border:1px solid var(--line);border-radius:9px;
+color:#e9e5eb;background:#09090c;font-size:11px;
+line-height:1.4;overflow:hidden;
+}
+.copy-btn{
+flex-shrink:0;padding:0 16px;border:0;border-radius:9px;
+background:#1a1a20;color:#fff;font-size:12px;font-weight:700;
+cursor:pointer;white-space:nowrap;
+}
 .copy-btn:hover{background:#25252d}
-.copy-feedback{min-height:16px;font-size:10px;color:var(--green);margin-bottom:10px}
+.copy-feedback{min-height:18px;font-size:11px;color:var(--green);margin-bottom:12px}
 
-.order-resume{border:1px solid var(--line);border-radius:10px;background:#15151b;padding:12px;margin-bottom:14px}
-.order-resume-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:11px;margin-bottom:6px}
+.order-resume{
+border:1px solid var(--line);border-radius:12px;
+background:#15151b;padding:14px;margin-bottom:16px;
+}
+.order-resume-row{
+display:flex;justify-content:space-between;align-items:flex-start;
+gap:12px;font-size:12px;margin-bottom:8px;
+}
 .order-resume-row:last-child{margin-bottom:0}
 .order-resume-label{color:var(--muted)}
 .order-resume-value{font-weight:700;text-align:right;word-break:break-all}
-.order-resume-total{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.order-resume-total span{font-size:11px;color:var(--muted)}
-.order-resume-total strong{font-size:16px;font-weight:850;color:#fff}
+.order-resume-total{
+margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+display:flex;justify-content:space-between;align-items:center;
+}
+.order-resume-total span{font-size:12px;color:var(--muted)}
+.order-resume-total strong{font-size:18px;font-weight:850;color:#fff}
 
-.how-to-pay{background:#15151b;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
-.how-to-pay h4{margin:0 0 8px;font-size:11px;font-weight:800;color:#ddd}
-.how-to-pay ol{margin:0;padding-left:16px;font-size:10px;color:var(--muted);line-height:1.6}
-.how-to-pay li{margin-bottom:3px}
+.how-to-pay{
+background:#15151b;border:1px solid var(--line);
+border-radius:12px;padding:14px 16px;margin-bottom:16px;
+}
+.how-to-pay h4{
+margin:0 0 10px;font-size:12px;font-weight:800;color:#ddd;
+}
+.how-to-pay ol{
+margin:0;padding-left:18px;font-size:11px;color:var(--muted);line-height:1.65;
+}
+.how-to-pay li{margin-bottom:4px}
 .how-to-pay strong{color:#e8e4ea}
 
-.waiting-note{text-align:center;font-size:10px;color:#c9a35a;margin-top:10px;line-height:1.4}
-.secondary-btn{width:100%;min-height:38px;margin-top:8px;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;background:#1a1a20;font-size:11px;font-weight:700;cursor:pointer}
-.secondary-btn:hover{background:#22222a}
+.waiting-note{
+text-align:center;font-size:11px;color:#c9a35a;
+margin-top:12px;line-height:1.45;
+}
 
+/* Responsive /
 @media(max-width:480px){
-main{padding:18px 11px 28px}.products{gap:10px}
+.announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}
+.announcement-seal{width:16px;height:16px;flex-basis:16px}
+header{padding:8px 10px}.avatar{width:35px;height:35px;flex-basis:35px}.brand{gap:8px}
+.brand-name{font-size:12px}.brand-sub{font-size:7px}.header-actions{gap:5px}
+.icon-button,.login-button{height:35px;min-width:35px;border-radius:9px}
+.login-button{min-width:56px;font-size:10px;padding:0 8px}.icon-button svg{width:17px;height:17px}
+main{padding:18px 11px 28px}.products{gap:10px}.info{min-height:151px;padding:9px}
+.name{font-size:10px;min-height:2.8em}.price-line{margin-top:7px;gap:4px}
+.old{font-size:8px}.discount{font-size:7px;padding:2px 5px}.price{font-size:13px}
+.pix{font-size:8px}.buy{min-height:35px;font-size:9px;gap:5px}
+.buy svg{width:16px;height:16px;flex-basis:16px}.section-heading h2{font-size:16px}
+.checkout-panel{margin:8px auto 30px}
+.checkout-screen{padding:6px 16px 20px}
 }
-@media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:700px){
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.info{min-height:166px;padding:12px}.name{font-size:12px}
+.old{font-size:10px}.price{font-size:15px}.buy{min-height:38px;font-size:11px}
+}
 @media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){,::before,::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body>
 
-<div class="announcement">
-  <svg class="announcement-seal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14.4 3l2.5-.2 1.2 2.2 2.2 1.2-.2 2.5.8 2.3-.8 2.4.2 2.5-2.2 1.2-1.2 2.2-2.5-.2-2.4.8-2.4-.8-2.5.2-1.2-2.2-2.2-1.2.2-2.5-.8-2.4.8-2.3-.2-2.5 2.2-1.2 1.2-2.2 2.5.2L12 2.2Z" fill="#fff"/><path d="m8.2 12.1 2.5 2.5 5.2-5.3" fill="none" stroke="#d51b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span>VENDEDOR VERIFICADO • SUPORTE E ENTREGA AUTOMÁTICA!</span>
+</head>  
+<body>  
+<div class="announcement">  
+  <svg class="announcement-seal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14.4 3l2.5-.2 1.2 2.2 2.2 1.2-.2 2.5.8 2.3-.8 2.4.2 2.5-2.2 1.2-1.2 2.2-2.5-.2-2.4.8-2.4-.8-2.5.2-1.2-2.2-2.2-1.2.2-2.5-.8-2.4.8-2.3-.2-2.5 2.2-1.2 1.2-2.2 2.5.2L12 2.2Z" fill="#fff"/><path d="m8.2 12.1 2.5 2.5 5.2-5.3" fill="none" stroke="#d51b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>  
+  <span>VENDEDOR VERIFICADO • TODOS OS XIT SÃO PERMANENTES!<br>SE NÃO FUNCIONAR, REEMBOLSO DO DINHEIRO!</span>  
+</div>  <div class="header-shell">  
+  <header>  
+    <div class="brand">  
+      <div class="avatar"><img src="https://i.postimg.cc/9FFyk8pg/Screenshot-2026-11-14-22-33-09-484-com-instagram-android.jpg" alt="FREEARD OFC"></div>  
+      <div>  
+        <div class="brand-name">FREEARD OFC  
+          <svg class="verified-badge" viewBox="0 0 48 48" aria-label="Verificado"><path d="M24 2 L29 7 L36 5 L39 12 L46 16 L43 24 L46 32 L39 36 L36 43 L29 41 L24 46 L19 41 L12 43 L9 36 L2 32 L5 24 L2 16 L9 12 L12 5 L19 7 Z" fill="#1877F2"/><path d="M14 24 L21 31 L35 17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>  
+        </div>  
+        <div class="brand-sub">LOJA DE PRODUTOS DIGITAIS</div>  
+      </div>  
+    </div>  
+    <div class="header-actions">  
+      <button class="icon-button" type="button" aria-label="Pesquisar" onclick="searchNotice()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>  
+      <button class="icon-button cart-button" type="button" aria-label="Carrinho" onclick="cartNotice()"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg></button>  
+      <button class="login-button" type="button" onclick="alert('Área de login em breve!')">Entrar</button>  
+    </div>  
+  </header>  
+</div>  <main>  
+  <div class="intro">  
+    <div class="section-topline">  
+      <span class="eyebrow">FREEARD OFC · LOJA OFICIAL</span>  
+      <span class="catalog-count">Produtos digitais</span>  
+    </div>  
+    <div class="section-heading">  
+      <h2>👇 ANDROID HS SAFE PARA PRINCIPAL 👇</h2>  
+      <p>Confira os produtos disponíveis e escolha o seu.</p>  
+      <div class="section-mark"></div>  
+    </div>  
+  </div>  
+  <section class="products" id="products" aria-live="polite">  
+    <div class="status-message">Carregando produtos...</div>  
+  </section>  
+</main>  <footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>  <!-- ========== CHECKOUT ========== -->  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" onclick="backdropClose(event)">  
+  <section class="checkout-panel">  
+    <button class="close-modal" type="button" aria-label="Fechar" onclick="closeCheckout()">×</button>  <!-- Progress -->  
+<div class="progress-bar">  
+  <div class="progress-line"><div class="progress-line-fill" id="progressFill"></div></div>  
+  <div class="progress-step done" id="step1">  
+    <div class="progress-dot">1</div>  
+    <div class="progress-label">Pedido</div>  
+  </div>  
+  <div class="progress-step active" id="step2">  
+    <div class="progress-dot">2</div>  
+    <div class="progress-label">Pagamento</div>  
+  </div>  
+  <div class="progress-step" id="step3">  
+    <div class="progress-dot">3</div>  
+    <div class="progress-label">Entrega</div>  
+  </div>  
+</div>  
+
+<!-- Tela 1: Carrinho + E-mail -->  
+<div class="checkout-screen active" id="screenCart">  
+  <h2 class="checkout-title">Carrinho de compras</h2>  
+  <p class="checkout-subtitle">Confira o produto e informe o e-mail para receber a entrega.</p>  
+
+  <div class="cart-product" id="cartProductBox">  
+    <img class="cart-product-img" id="cartProductImg" src="" alt="" hidden>  
+    <div class="cart-product-info">  
+      <div class="cart-product-name" id="cartProductName">—</div>  
+      <div class="cart-product-meta">1 item • Entrega automática</div>  
+      <div class="cart-product-price" id="cartProductPrice">—</div>  
+    </div>  
+  </div>  
+
+  <div class="payment-method">  
+    <div class="payment-method-icon">PIX</div>  
+    <div class="payment-method-text">  
+      <strong>Pix</strong>  
+      <span>Aprovação imediata</span>  
+    </div>  
+  </div>  
+
+  <div class="field-group">  
+    <label class="field-label" for="customerEmail">E-mail para entrega</label>  
+    <input class="email-input" id="customerEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">  
+  </div>  
+  <div class="field-group">  
+    <label class="field-label" for="confirmEmail">Confirme o e-mail</label>  
+    <input class="email-input" id="confirmEmail" type="email" autocomplete="email" placeholder="Digite o e-mail novamente">  
+  </div>  
+
+  <div class="form-error" id="formError" role="alert"></div>  
+
+  <button class="primary-btn" type="button" id="btnGenerate" onclick="generatePayment()">  
+    Gerar pagamento  
+  </button>  
+</div>  
+
+<!-- Tela 2: Pagamento Pix -->  
+<div class="checkout-screen" id="screenPayment">  
+  <h2 class="checkout-title">Pague com Pix</h2>  
+  <div class="pix-timer" id="pixTimer">23:59:59</div>  
+
+  <div class="qr-box">  
+    <div id="pixQr"></div>  
+  </div>  
+
+  <div class="field-label" style="margin-bottom:6px">Pix Copia e Cola</div>  
+  <div class="pix-copy-row">  
+    <textarea class="pix-code" id="pixPayload" readonly rows="3"></textarea>  
+    <button class="copy-btn" type="button" onclick="copyPix()">Copiar</button>  
+  </div>  
+  <div class="copy-feedback" id="copyFeedback"></div>  
+
+  <div class="order-resume">  
+    <div class="order-resume-row">  
+      <span class="order-resume-label">Produto</span>  
+      <span class="order-resume-value" id="resumeProductName">—</span>  
+    </div>  
+    <div class="order-resume-row">  
+      <span class="order-resume-label">E-mail</span>  
+      <span class="order-resume-value" id="resumeEmail">—</span>  
+    </div>  
+    <div class="order-resume-row">  
+      <span class="order-resume-label">Método</span>  
+      <span class="order-resume-value">Pix</span>  
+    </div>  
+    <div class="order-resume-total">  
+      <span>Total a pagar</span>  
+      <strong id="resumeTotal">—</strong>  
+    </div>  
+  </div>  
+
+  <div class="how-to-pay">  
+    <h4>Como pagar com o Pix</h4>  
+    <ol>  
+      <li>Copie o código Pix ou escaneie o QR Code com o app do seu banco.</li>  
+      <li>Confirme o valor e finalize a transferência.</li>  
+      <li>O pagamento é aprovado automaticamente em poucos segundos.</li>  
+      <li>Seu produto chega no e-mail informado. Confira também a caixa de spam.</li>  
+    </ol>  
+  </div>  
+
+  <button class="primary-btn" type="button" id="btnPaid" onclick="markAsPaid()">  
+    Já paguei  
+  </button>  
+  <div class="waiting-note" id="waitingNote" hidden>  
+    Ainda não identificamos seu pagamento. Se você acabou de pagar, aguarde alguns instantes.  
+  </div>  
+  <button class="secondary-btn" type="button" onclick="backToCart()">Voltar</button>  
 </div>
 
-<div class="header-shell">
-  <header>
-    <div class="brand">
-      <div class="avatar"><img src="https://i.postimg.cc/9FFyk8pg/Screenshot-2026-11-14-22-33-09-484-com-instagram-android.jpg" alt="FREEARD OFC"></div>
-      <div>
-        <div class="brand-name">FREEARD OFC
-          <svg class="verified-badge" viewBox="0 0 48 48" aria-label="Verificado"><path d="M24 2 L29 7 L36 5 L39 12 L46 16 L43 24 L46 32 L39 36 L36 43 L29 41 L24 46 L19 41 L12 43 L9 36 L2 32 L5 24 L2 16 L9 12 L12 5 L19 7 Z" fill="#1877F2"/><path d="M14 24 L21 31 L35 17" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="brand-sub">LOJA DE PRODUTOS DIGITAIS</div>
-      </div>
-    </div>
-    <div class="header-actions">
-      <button class="icon-button" type="button" aria-label="Pesquisar" onclick="searchNotice()"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
-      <button class="icon-button cart-button" type="button" aria-label="Carrinho" onclick="openDirectCart()"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg></button>
-      <button class="login-button" type="button" onclick="alert('Área de login em breve!')">Entrar</button>
-    </div>
-  </header>
-</div>
-
-<main>
-  <div class="intro">
-    <div class="section-topline">
-      <span class="eyebrow">FREEARD OFC · LOJA OFICIAL</span>
-      <span class="catalog-count">Produtos digitais</span>
-    </div>
-    <div class="section-heading">
-      <h2>👇 PRODUTOS DISPONÍVEIS 👇</h2>
-      <p>Confira os produtos disponíveis e escolha o seu.</p>
-      <div class="section-mark"></div>
-    </div>
-  </div>
-  <section class="products" id="products" aria-live="polite">
-    <div class="status-message">Carregando produtos...</div>
-  </section>
-</main>
-
-<footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>
-
-<!-- ========== MODAL / CHECKOUT UNIFICADO ========== -->
-<div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" onclick="backdropClose(event)">
-  <section class="checkout-panel">
-    <button class="close-modal" type="button" aria-label="Fechar" onclick="closeCheckout()">×</button>
-
-    <!-- VISÃO 0: DETALHES DO PRODUTO -->
-    <div class="checkout-screen active" id="screenDetail">
-      <div class="breadcrumb" id="detailBreadcrumb">Início > Produtos > <span>Detalhes</span></div>
-      <div style="padding: 10px 0 0;">
-        <div class="detail-sold-count">+100 Vendidos</div>
-        <div class="detail-product-name" id="detailName">—</div>
-        <div class="detail-img-box">
-          <img id="detailImg" src="" alt="" hidden>
-        </div>
-        <div class="detail-prices-box">
-          <span class="detail-old-price" id="detailOldPrice" hidden>R$ 70,00</span>
-          <div class="detail-row-flex">
-            <span class="detail-main-price" id="detailMainPrice">—</span>
-            <span class="detail-auto-badge">
-              <svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2.5 6 2.5 2.5 4.5-5"/></svg>
-              Entrega Automática
-            </span>
-          </div>
-        </div>
-        <div class="detail-stock-box">
-          <div class="detail-stock-title">Estoque disponível</div>
-          <div class="detail-stock-val">95 Disponível</div>
-        </div>
-        <div class="qty-selector-row">
-          <button class="qty-btn" type="button" onclick="changeQty(-1)">−</button>
-          <div class="qty-val" id="productQty">1</div>
-          <button class="qty-btn" type="button" onclick="changeQty(1)">+</button>
-        </div>
-        <button class="detail-buy-btn" type="button" onclick="proceedToCartFromDetail()">
-          Comprar agora
-        </button>
-        <div class="detail-cart-hint">Adicionado ao carrinho</div>
-      </div>
-    </div>
-
-    <!-- Progress bar para Carrinho e Pagamento -->
-    <div id="progressWrapper" style="display:none;">
-      <div class="progress-bar">
-        <div class="progress-line"><div class="progress-line-fill" id="progressFill"></div></div>
-        <div class="progress-step done" id="step1">
-          <div class="progress-dot">1</div>
-          <div class="progress-label">Pedido</div>
-        </div>
-        <div class="progress-step active" id="step2">
-          <div class="progress-dot">2</div>
-          <div class="progress-label">Pagamento</div>
-        </div>
-        <div class="progress-step" id="step3">
-          <div class="progress-dot">3</div>
-          <div class="progress-label">Entrega</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- VISÃO 1: CARRINHO + EMAIL -->
-    <div class="checkout-screen" id="screenCart">
-      <div class="breadcrumb" style="padding:0 0 12px;">Início > <span>Carrinho</span></div>
-      <h2 class="checkout-title">Carrinho de compras</h2>
-      <p class="checkout-subtitle">Nesta página, você encontra os produtos adicionados ao seu carrinho.</p>
-
-      <div class="payment-method">
-        <div class="payment-method-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        </div>
-        <div class="payment-method-text">
-          <strong>Pix</strong>
-          <span>Aprovação imediata</span>
-        </div>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="customerEmail">E-mail para entrega</label>
-        <input class="email-input" id="customerEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
-      </div>
-      <div class="field-group">
-        <label class="field-label" for="confirmEmail">Confirme o e-mail</label>
-        <input class="email-input" id="confirmEmail" type="email" autocomplete="email" placeholder="Digite o e-mail novamente">
-      </div>
-
-      <div class="cart-product" style="margin-top:14px;">
-        <img id="cartProductImg" class="cart-product-img" src="" alt="" hidden>
-        <div class="cart-product-info">
-          <div class="cart-product-name" id="cartProductName">—</div>
-          <div class="cart-product-price" id="cartProductPrice">—</div>
-        </div>
-      </div>
-
-      <div class="form-error" id="formError" role="alert"></div>
-
-      <button class="primary-btn" type="button" id="btnGenerate" onclick="generatePayment()" style="margin-top:10px;">
-        Gerar pagamento
-      </button>
-    </div>
-
-    <!-- VISÃO 2: PAGAMENTO PIX -->
-    <div class="checkout-screen" id="screenPayment">
-      <h2 class="checkout-title">Pague com Pix</h2>
-      <div class="pix-timer" id="pixTimer">23:59:41</div>
-
-      <div class="qr-box">
-        <div id="pixQr"></div>
-      </div>
-
-      <div class="field-label" style="margin-bottom:4px">Pix Copia e Cola</div>
-      <div class="pix-copy-row">
-        <textarea class="pix-code" id="pixPayload" readonly rows="2"></textarea>
-        <button class="copy-btn" type="button" onclick="copyPix()">Copiar código PIX</button>
-      </div>
-      <div class="copy-feedback" id="copyFeedback"></div>
-      <div style="font-size:10px;color:var(--muted);margin-bottom:14px;line-height:1.4;">
-        Abra o app do seu banco > Pix > Pix copia e cola e cole o código
-      </div>
-
-      <div class="order-resume">
-        <div class="order-resume-row">
-          <span class="order-resume-label">Produto</span>
-          <span class="order-resume-value" id="resumeProductName">—</span>
-        </div>
-        <div class="order-resume-row">
-          <span class="order-resume-label">E-mail</span>
-          <span class="order-resume-value" id="resumeEmail">—</span>
-        </div>
-        <div class="order-resume-row">
-          <span class="order-resume-label">Método</span>
-          <span class="order-resume-value">Pix</span>
-        </div>
-        <div class="order-resume-row">
-          <span class="order-resume-label">Criação</span>
-          <span class="order-resume-value" id="resumeDate">—</span>
-        </div>
-        <div class="order-resume-row">
-          <span class="order-resume-label">ID da transação</span>
-          <span class="order-resume-value" id="resumeId" style="color:var(--muted)">—</span>
-        </div>
-        <div class="order-resume-total">
-          <span>Total a pagar</span>
-          <strong id="resumeTotal">—</strong>
-        </div>
-      </div>
-
-      <div class="how-to-pay">
-        <h4>Como pagar com o Pix</h4>
-        <ol>
-          <li>Copie o código Pix e cole no app do seu banco, ou escaneie o QR code com outro aparelho.</li>
-          <li>Confirme o valor exato para <strong>"Gabriel Augusto"</strong> e finalize a transferência.</li>
-          <li>O pagamento é aprovado automaticamente, normalmente em poucos segundos.</li>
-          <li>Seu produto chega em <strong id="instructionEmail">seu e-mail</strong>. Confira também a caixa de spam.</li>
-        </ol>
-      </div>
-
-      <button class="primary-btn" type="button" id="btnPaid" onclick="markAsPaid()">
-        Aguarde 10s
-      </button>
-      <div class="waiting-note" id="waitingNote">
-        Ainda não identificamos seu pagamento. Se você acabou de pagar, aguarde alguns instantes.
-      </div>
-      <button class="secondary-btn" type="button" onclick="backToCart()">Voltar</button>
-    </div>
-
-  </section>
-</div>
-
-<script>
-const SUPABASE_URL = 'https://uvmlovadmbyiuvjogepv.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_4eUg8dwrnmVZCcCQiEANvA_DgXwvOST';
-
-const PIX_KEY = '28bc4051-cfa1-4c65-b083-4f5baf8c62d1';
-const PIX_RECEIVER_NAME = 'Gabriel Augusto';
-const PIX_RECEIVER_CITY = 'Santa Luzia';
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let activeProduct = null;
-let productQuantity = 1;
-let currentPixPayload = '';
-let timerInterval = null;
-let waitingTimeout = null;
-let countdownSeconds = 10;
-let countdownInterval = null;
-
-function escapeHTML(value){
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[char]));
-}
-function formatPrice(value){
-  const number = Number(value);
-  if(!Number.isFinite(number)) return 'R$ 0,00';
-  return number.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-}
-function productPrice(product){
-  const base = Number(product.price);
-  const promo = product.promo_price == null ? null : Number(product.promo_price);
-  if(Number.isFinite(promo) && promo > 0 && Number.isFinite(base) && promo < base) return promo;
-  return base;
-}
-function searchNotice(){ alert('A pesquisa será disponibilizada em breve!'); }
-function openDirectCart(){
-  if(!activeProduct) {
-    alert('Selecione um produto primeiro clicando em Comprar agora em algum item.');
-    return;
-  }
-  openCheckoutModal(activeProduct);
-}
-
-// Carregar produtos do Supabase para a tela principal
-async function loadProducts(){
-  const container = document.getElementById('products');
-  try {
-    const { data, error } = await supabaseClient.from('products').select('*');
-    if(error) throw error;
-    if(!data || data.length === 0){
-      container.innerHTML = '<div class="status-message">Nenhum produto cadastrado no momento.</div>';
-      return;
-    }
-    
-    container.innerHTML = '';
-    data.forEach(prod => {
-      const pPrice = productPrice(prod);
-      const base = Number(prod.price);
-      const hasPromo = Number.isFinite(base) && pPrice < base;
-      const discountPercent = hasPromo ? Math.round((1 - pPrice/base)*100) : 0;
-
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.onclick = () => openProductDetail(prod);
-      
-      card.innerHTML = `
-        <div class="image-wrap">
-          ${prod.image_url ? `<img class="product-image" src="${escapeHTML(prod.image_url)}" alt="${escapeHTML(prod.name)}">` : ''}
-          <div class="image-placeholder" ${prod.image_url ? 'hidden' : ''}>
-            <span class="placeholder-symbol">📦</span>
-            <strong>${escapeHTML(prod.name)}</strong>
-          </div>
-        </div>
-        <div class="info">
-          <div class="name">${escapeHTML(prod.name)}</div>
-          <div class="price-line">
-            ${hasPromo ? `<span class="old">${formatPrice(base)}</span><span class="discount"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>${discountPercent}% OFF</span>` : ''}
-          </div>
-          <div class="price-row-flex">
-            <span class="price">${formatPrice(pPrice)}</span>
-            <span class="pix-tag-inline"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Pix</span>
-          </div>
-          <div class="buttons">
-            <button class="buy" type="button">
-              <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg>
-              Comprar
-            </button>
-          </div>
-        </div>
-      `;
-      container.appendChild(card);
-    });
-  } catch(err) {
-    console.error(err);
-    container.innerHTML = '<div class="status-message">Erro ao carregar os produtos. Tente atualizar a página.</div>';
-  }
-}
-
-// Abre tela de Detalhes
-function openProductDetail(product){
-  activeProduct = product;
-  productQuantity = 1;
-  document.getElementById('productQty').textContent = productQuantity;
+  </section>  
+</div>  <script>  
+const SUPABASE_URL = 'https://uvmlovadmbyiuvjogepv.supabase.co';  
+const SUPABASE_KEY = 'sb_publishable_4eUg8dwrnmVZCcCQiEANvA_DgXwvOST';  
   
-  const amount = productPrice(product);
-  const base = Number(product.price);
-  const hasPromo = Number.isFinite(base) && amount < base;
-
-  document.getElementById('detailName').textContent = product.name || 'Produto digital';
-  document.getElementById('detailMainPrice').textContent = formatPrice(amount);
+/* Dados da chave Pix informada pelo proprietário da loja. */  
+const PIX_KEY = '28bc4051-cfa1-4c65-b083-4f5baf8c62d1';  
+const PIX_RECEIVER_NAME = 'Gabriel Augusto';  
+const PIX_RECEIVER_CITY = 'Santa Luzia';  
   
-  const oldPriceEl = document.getElementById('detailOldPrice');
-  if(hasPromo){
-    oldPriceEl.textContent = formatPrice(base);
-    oldPriceEl.hidden = false;
-  } else {
-    oldPriceEl.hidden = true;
-  }
-
-  const img = document.getElementById('detailImg');
-  if(product.image_url){
-    img.src = product.image_url;
-    img.alt = product.name;
-    img.hidden = false;
-  } else {
-    img.hidden = true;
-  }
-
-  document.getElementById('detailBreadcrumb').innerHTML = `Início > Produtos > <span>${escapeHTML(product.name)}</span>`;
-
-  document.getElementById('progressWrapper').style.display = 'none';
-  document.getElementById('screenDetail').classList.add('active');
-  document.getElementById('screenCart').classList.remove('active');
-  document.getElementById('screenPayment').classList.remove('active');
-
-  document.getElementById('checkoutModal').classList.add('visible');
-  document.body.classList.add('modal-open');
-}
-
-function changeQty(delta){
-  productQuantity += delta;
-  if(productQuantity < 1) productQuantity = 1;
-  if(productQuantity > 95) productQuantity = 95;
-  document.getElementById('productQty').textContent = productQuantity;
-}
-
-function proceedToCartFromDetail(){
-  if(!activeProduct) return;
-  openCheckoutModal(activeProduct);
-}
-
-// Abre tela de Carrinho
-function openCheckoutModal(product){
-  document.getElementById('progressWrapper').style.display = 'block';
-  document.getElementById('screenDetail').classList.remove('active');
-  document.getElementById('screenCart').classList.add('active');
-  document.getElementById('screenPayment').classList.remove('active');
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);  
+let selectedProduct = null;  
+let currentPixPayload = '';  
+let timerInterval = null;  
+let waitingTimeout = null;  
   
-  document.getElementById('customerEmail').value = '';
-  document.getElementById('confirmEmail').value = '';
-  document.getElementById('formError').textContent = '';
+function escapeHTML(value){  
+  return String(value ?? '').replace(/[&<>"']/g, char => ({  
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'  
+  }[char]));  
+}  
+function formatPrice(value){  
+  const number = Number(value);  
+  if(!Number.isFinite(number)) return 'Consulte';  
+  return number.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});  
+}  
+function productPrice(product){  
+  const base = Number(product.price);  
+  const promo = product.promo_price == null ? null : Number(product.promo_price);  
+  if(Number.isFinite(promo) && promo > 0 && Number.isFinite(base) && promo < base) return promo;  
+  return base;  
+}  
+function searchNotice(){ alert('A pesquisa será disponibilizada em breve!'); }  
+function cartNotice(){ alert('O carrinho visual está pronto. A integração das funções do carrinho ainda precisa ser feita.'); }  
   
-  document.getElementById('cartProductName').textContent = product.name;
-  const unitPrice = productPrice(product);
-  document.getElementById('cartProductPrice').textContent = `${productQuantity}x ${formatPrice(unitPrice)} = ${formatPrice(unitPrice * productQuantity)}`;
+function openCheckout(product){  
+  const amount = productPrice(product);  
+  if(!Number.isFinite(amount) || amount <= 0){  
+    alert('Este produto está sem um preço válido. Avise o responsável pela loja.');  
+    return;  
+  }  
+  selectedProduct = {  
+    name: String(product.name || 'Produto digital'),  
+    amount,  
+    image: product.image_url || ''  
+  };  
   
-  const cartImg = document.getElementById('cartProductImg');
-  if(product.image_url){
-    cartImg.src = product.image_url;
-    cartImg.hidden = false;
-  } else {
-    cartImg.hidden = true;
-  }
+  // Preenche cart  
+  document.getElementById('cartProductName').textContent = selectedProduct.name;  
+  document.getElementById('cartProductPrice').textContent = formatPrice(amount);  
+  const img = document.getElementById('cartProductImg');  
+  if(selectedProduct.image){  
+    img.src = selectedProduct.image;  
+    img.alt = selectedProduct.name;  
+    img.hidden = false;  
+  } else {  
+    img.hidden = true;  
+  }  
   
-  updateProgress(1);
-}
-
-function closeCheckout(){
-  document.getElementById('checkoutModal').classList.remove('visible');
-  document.body.classList.remove('modal-open');
-  clearInterval(timerInterval);
-  clearInterval(countdownInterval);
-  clearTimeout(waitingTimeout);
-}
-
-function backdropClose(event){
-  if(event.target.id === 'checkoutModal') closeCheckout();
-}
-
-function updateProgress(step){
-  const s1 = document.getElementById('step1');
-  const s2 = document.getElementById('step2');
-  const s3 = document.getElementById('step3');
-  const fill = document.getElementById('progressFill');
+  document.getElementById('customerEmail').value = '';  
+  document.getElementById('confirmEmail').value = '';  
+  document.getElementById('formError').textContent = '';  
+  document.getElementById('waitingNote').hidden = true;  
+  document.getElementById('btnPaid').disabled = false;  
+  document.getElementById('btnPaid').textContent = 'Já paguei';  
   
-  s1.className = 'progress-step' + (step > 1 ? ' done' : (step === 1 ? ' active' : ''));
-  s2.className = 'progress-step' + (step > 2 ? ' done' : (step === 2 ? ' active' : ''));
-  s3.className = 'progress-step' + (step === 3 ? ' active' : '');
+  // Reset screens  
+  showScreen('cart');  
+  updateProgress(1);  
   
-  if(step === 1) fill.style.width = '0%';
-  else if(step === 2) fill.style.width = '50%';
-  else fill.style.width = '100%';
-}
-
-function backToCart(){
-  clearInterval(timerInterval);
-  clearInterval(countdownInterval);
-  clearTimeout(waitingTimeout);
-  document.getElementById('progressWrapper').style.display = 'block';
-  document.getElementById('screenCart').classList.add('active');
-  document.getElementById('screenPayment').classList.remove('active');
-  updateProgress(1);
-}
-
-// Funções do Pix Copia e Cola
-function tlv(id, value){
-  const text = String(value);
-  const length = new TextEncoder().encode(text).length;
-  if(length > 99) throw new Error('Campo Pix muito longo.');
-  return id + String(length).padStart(2,'0') + text;
-}
-function crc16(payload){
-  let crc = 0xFFFF;
-  for(let i = 0; i < payload.length; i++){
-    crc ^= payload.charCodeAt(i) << 8;
-    for(let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-    crc &= 0xFFFF;
-  }
-  return crc.toString(16).toUpperCase().padStart(4,'0');
-}
-function cleanPixText(value, maxLength){
-  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/\s+/g,' ').toUpperCase().slice(0, maxLength);
-}
-function buildPixPayload(amount){
-  const amountText = amount.toFixed(2);
-  const merchantAccount = tlv('00','br.gov.bcb.pix') + tlv('01', PIX_KEY);
-  const additionalData = tlv('05','***');
-  let payload = '';
-  payload += tlv('00','01');
-  payload += tlv('01','11');
-  payload += tlv('26', merchantAccount);
-  payload += tlv('52','0000');
-  payload += tlv('53','986');
-  payload += tlv('54', amountText);
-  payload += tlv('58','BR');
-  payload += tlv('59', cleanPixText(PIX_RECEIVER_NAME, 25));
-  payload += tlv('60', cleanPixText(PIX_RECEIVER_CITY, 15));
-  payload += tlv('62', additionalData);
-  payload += '6304';
-  return payload + crc16(payload);
-}
-
-// Gerar Pagamento e Validar E-mail
-function generatePayment(){
-  const email = document.getElementById('customerEmail').value.trim();
-  const confirmEmail = document.getElementById('confirmEmail').value.trim();
-  const errorEl = document.getElementById('formError');
-
-  if(!email || !confirmEmail){
-    errorEl.textContent = 'Por favor, preencha e confirme o seu e-mail.';
-    return;
-  }
-  if(email !== confirmEmail){
-    errorEl.textContent = 'Os e-mails digitados não coincidem.';
-    return;
-  }
-  if(!email.includes('@') || !email.includes('.')){
-    errorEl.textContent = 'Digite um e-mail válido.';
-    return;
-  }
-  errorEl.textContent = '';
-
-  const unitPrice = productPrice(activeProduct);
-  const totalAmount = unitPrice * productQuantity;
-
-  currentPixPayload = buildPixPayload(totalAmount);
-  document.getElementById('pixPayload').value = currentPixPayload;
-
-  // Renderizar QR Code
-  const qrContainer = document.getElementById('pixQr');
-  qrContainer.innerHTML = '';
-  new QRCode(qrContainer, {
-    text: currentPixPayload,
-    width: 170,
-    height: 170,
-    colorDark: '#000000',
-    colorLight: '#ffffff',
-    correctLevel: QRCode.CorrectLevel.M
-  });
-
-  // Preencher dados na tela de pagamento
-  document.getElementById('resumeProductName').textContent = `${activeProduct.name} (${productQuantity}x)`;
-  document.getElementById('resumeEmail').textContent = email;
-  document.getElementById('resumeDate').textContent = new Date().toLocaleString('pt-BR');
-  document.getElementById('resumeId.textContent') || (document.getElementById('resumeId').textContent = '#' + Math.random().toString(36).substring(2, 15));
-  document.getElementById('resumeTotal').textContent = formatPrice(totalAmount);
-  document.getElementById('instructionValue').textContent = formatPrice(totalAmount);
-  document.getElementById('instructionEmail').textContent = email;
-
-  // Mudar para a tela de pagamento
-  document.getElementById('progressWrapper').style.display = 'block';
-  document.getElementById('screenCart').classList.remove('active');
-  document.getElementById('screenPayment').classList.add('active');
-  updateProgress(3);
-
-  startCountdown();
-}
-
-function copyPix(){
-  const payloadEl = document.getElementById('pixPayload');
-  payloadEl.select();
-  document.execCommand('copy');
-  const feedback = document.getElementById('copyFeedback');
-  feedback.textContent = 'Código Pix copiado com sucesso!';
-  setTimeout(() => { feedback.textContent = ''; }, 3000);
-}
-
-function startCountdown(){
-  clearInterval(countdownInterval);
-  countdownSeconds = 10;
-  const btnPaid = document.getElementById('btnPaid');
-  btnPaid.disabled = true;
-  btnPaid.textContent = `Aguarde ${countdownSeconds}s`;
-
-  countdownInterval = setInterval(() => {
-    countdownSeconds--;
-    if(countdownSeconds > 0){
-      btnPaid.textContent = `Aguarde ${countdownSeconds}s`;
-    } else {
-      clearInterval(countdownInterval);
-      btnPaid.disabled = false;
-      btnPaid.textContent = 'Já fiz o pagamento';
-    }
-  }, 1000);
-}
-
-function markAsPaid(){
-  alert('Verificando transação... Assim que o pagamento for confirmado pelo banco, o produto será enviado para o seu e-mail!');
-}
-
-// Inicializar carregamento dos produtos ao abrir a página
-window.onload = function(){
-  loadProducts();
-};
-</script>
-</body>
+  document.getElementById('checkoutModal').classList.add('visible');  
+  document.body.classList.add('modal-open');  
+}  
+  
+function closeCheckout(){  
+  document.getElementById('checkoutModal').classList.remove('visible');  
+  document.body.classList.remove('modal-open');  
+  clearInterval(timerInterval);  
+  clearTimeout(waitingTimeout);  
+}  
+function backdropClose(event){  
+  if(event.target.id === 'checkoutModal') closeCheckout();  
+}  
+  
+function showScreen(name){  
+  document.getElementById('screenCart').classList.toggle('active', name === 'cart');  
+  document.getElementById('screenPayment').classList.toggle('active', name === 'payment');  
+}  
+  
+function updateProgress(step){  
+  const s1 = document.getElementById('step1');  
+  const s2 = document.getElementById('step2');  
+  const s3 = document.getElementById('step3');  
+  const fill = document.getElementById('progressFill');  
+  
+  s1.className = 'progress-step' + (step > 1 ? ' done' : (step === 1 ? ' active' : ''));  
+  s2.className = 'progress-step' + (step > 2 ? ' done' : (step === 2 ? ' active' : ''));  
+  s3.className = 'progress-step' + (step === 3 ? ' active' : '');  
+  
+  if(step === 1) fill.style.width = '0%';  
+  else if(step === 2) fill.style.width = '50%';  
+  else fill.style.width = '100%';  
+}  
+  
+function backToCart(){  
+  clearInterval(timerInterval);  
+  clearTimeout(waitingTimeout);  
+  showScreen('cart');  
+  updateProgress(1);  
+}  
+  
+function tlv(id, value){  
+  const text = String(value);  
+  const length = new TextEncoder().encode(text).length;  
+  if(length > 99) throw new Error('Campo Pix muito longo.');  
+  return id + String(length).padStart(2,'0') + text;  
+}  
+function crc16(payload){  
+  let crc = 0xFFFF;  
+  for(let i = 0; i < payload.length; i++){  
+    crc ^= payload.charCodeAt(i) << 8;  
+    for(let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);  
+    crc &= 0xFFFF;  
+  }  
+  return crc.toString(16).toUpperCase().padStart(4,'0');  
+}  
+function cleanPixText(value, maxLength){  
+  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'')  
+    .replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/\s+/g,' ').toUpperCase().slice(0, maxLength);  
+}  
+function buildPixPayload(amount){  
+  const amountText = amount.toFixed(2);  
+  const merchantAccount = tlv('00','br.gov.bcb.pix') + tlv('01', PIX_KEY);  
+  const additionalData = tlv('05','***');  
+  let payload = '';  
+  payload += tlv('00','01');  
+  payload += tlv('01','11');  
+  payload += tlv('26', merchantAccount);  
+  payload += tlv('52','0000');  
+  payload += tlv('53','986');  
+  payload += tlv('54', amountText);  
+  payload += tlv('58','BR');  
+  payload += tlv('59', cleanPixText(PIX_RECEIVER_NAME, 25));  
+  payload += tlv('60', cleanPixText(PIX_RECEIVER_CITY, 15));  
+  payload += tlv('62', additionalData);  
+  payload += '6304';  
+  return payload + crc16(payload);  
+}  
+  
+function startTimer(){  
+  let total = 24 * 60 * 60 - 1; // quase 24h  
+  const el = document.getElementById('pixTimer');  
+  clearInterval(timerInterval);  
+  function tick(){  
+    const h = String(Math.floor(total / 3600)).padStart(2,'0');  
+    const m = String(Math.floor((total % 3600) / 60)).padStart(2,'0');  
+    const s = String(total % 60).padStart(2,'0');  
+    el.textContent = `${h}:${m}:${s}`;  
+    if(total <= 0){ clearInterval(timerInterval); return; }  
+    total--;  
+  }  
+  tick();  
+  timerInterval = setInterval(tick, 1000);  
+}  
+  
+function generatePayment(){  
+  if(!selectedProduct) return;  
+  const email = document.getElementById('customerEmail').value.trim();  
+  const confirm = document.getElementById('confirmEmail').value.trim();  
+  const error = document.getElementById('formError');  
+  error.textContent = '';  
+  
+  if(!email || !confirm){  
+    error.textContent = 'Preencha os dois campos de e-mail.';  
+    return;  
+  }  
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){  
+    error.textContent = 'Digite um endereço de e-mail válido.';  
+    return;  
+  }  
+  if(email.toLowerCase() !== confirm.toLowerCase()){  
+    error.textContent = 'Os e-mails não são iguais. Confira e tente novamente.';  
+    return;  
+  }  
+  
+  try{  
+    currentPixPayload = buildPixPayload(selectedProduct.amount);  
+  
+    document.getElementById('resumeProductName').textContent = selectedProduct.name;  
+    document.getElementById('resumeEmail').textContent = email;  
+    document.getElementById('resumeTotal').textContent = formatPrice(selectedProduct.amount);  
+    document.getElementById('pixPayload').value = currentPixPayload;  
+    document.getElementById('copyFeedback').textContent = '';  
+    document.getElementById('waitingNote').hidden = true;  
+    document.getElementById('btnPaid').disabled = false;  
+    document.getElementById('btnPaid').textContent = 'Já paguei';  
+  
+    const qr = document.getElementById('pixQr');  
+    qr.innerHTML = '';  
+    if(window.QRCode){  
+      new QRCode(qr, {  
+        text: currentPixPayload,  
+        width: 200,  
+        height: 200,  
+        colorDark: '#000000',  
+        colorLight: '#ffffff',  
+        correctLevel: QRCode.CorrectLevel.M  
+      });  
+    } else {  
+      qr.textContent = 'Use o código Pix Copia e Cola abaixo.';  
+      qr.style.color = '#111';  
+      qr.style.fontSize = '12px';  
+      qr.style.textAlign = 'center';  
+    }  
+  
+    showScreen('payment');  
+    updateProgress(2);  
+    startTimer();  
+  } catch(err){  
+    console.error(err);  
+    error.textContent = 'Não foi possível montar o Pix. Confira a configuração da chave Pix.';  
+  }  
+}  
+  
+async function copyPix(){  
+  const feedback = document.getElementById('copyFeedback');  
+  try{  
+    await navigator.clipboard.writeText(currentPixPayload);  
+    feedback.textContent = 'Código Pix copiado.';  
+  } catch(err){  
+    const field = document.getElementById('pixPayload');  
+    field.focus();  
+    field.select();  
+    const copied = document.execCommand('copy');  
+    feedback.textContent = copied ? 'Código Pix copiado.' : 'Selecione e copie o código manualmente.';  
+  }  
+}  
+  
+function markAsPaid(){  
+  const btn = document.getElementById('btnPaid');  
+  const note = document.getElementById('waitingNote');  
+  btn.disabled = true;  
+  btn.textContent = 'Verificando...';  
+  note.hidden = false;  
+  
+  // Simula verificação (você pode integrar com webhook real depois)  
+  clearTimeout(waitingTimeout);  
+  waitingTimeout = setTimeout(() => {  
+    btn.textContent = 'Aguardando confirmação';  
+    note.textContent = 'Ainda não identificamos seu pagamento. Se você acabou de pagar, aguarde alguns instantes.';  
+  }, 4000);  
+}  
+  
+function renderProduct(product, index){  
+  const price = Number(product.price);  
+  const promo = product.promo_price == null ? null : Number(product.promo_price);  
+  const hasPromo = Number.isFinite(promo) && promo > 0 && Number.isFinite(price) && promo < price;  
+  const name = escapeHTML(product.name);  
+  const image = product.image_url ? `  
+    <div class="image-wrap">  
+      <img class="product-image" src="${escapeHTML(product.image_url)}" alt="${name}" loading="lazy"  
+        onerror="this.hidden=true;this.nextElementSibling.hidden=false">  
+      <div class="image-placeholder" hidden><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div>  
+    </div>` : `  
+    <div class="image-wrap"><div class="image-placeholder"><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>`;  
+  const priceLine = hasPromo ? `  
+    <div class="price-line">  
+      <span class="old">${formatPrice(price)}</span>  
+      <span class="discount">  
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 3h7M6 1l3 2-3 2M10 9H3M6 7l-3 2 3 2"/></svg>  
+        ${Math.round((1 - promo / price) * 100)}% OFF  
+      </span>  
+    </div>` : `<div class="price-line"><span class="old" style="visibility:hidden">R$ 0,00</span></div>`;  
+  
+  return `<article class="card">${image}<div class="info">  
+    <div class="name">${name}</div>${priceLine}  
+    <div class="price">${formatPrice(hasPromo ? promo : price)}</div>  
+    <div class="pix">À vista no Pix</div>  
+    <div class="buttons">  
+      <button class="buy" type="button" data-product-index="${index}">  
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg>  
+        Comprar agora  
+      </button>  
+    </div>  
+  </div></article>`;  
+}  
+  
+async function loadProducts(){  
+  const container = document.getElementById('products');  
+  try{  
+    const {data, error} = await supabaseClient.from('products')  
+      .select('id,name,description,price,image_url,promo_price,published,created_at')  
+      .eq('published', true)  
+      .order('created_at', {ascending: true});  
+  
+    if(error){  
+      console.error('Erro ao carregar produtos:', error);  
+      container.innerHTML = '<div class="status-message">Não foi possível carregar os produtos. Verifique as permissões da tabela no Supabase.</div>';  
+      return;  
+    }  
+    if(!data || data.length === 0){  
+      container.innerHTML = '<div class="status-message">Nenhum produto publicado foi encontrado.</div>';  
+      return;  
+    }  
+  
+    container.innerHTML = data.map((product, index) => renderProduct(product, index)).join('');  
+    container.querySelectorAll('[data-product-index]').forEach(button => {  
+      button.addEventListener('click', () => {  
+        const product = data[Number(button.dataset.productIndex)];  
+        if(product) openCheckout(product);  
+      });  
+    });  
+  } catch(err){  
+    console.error('Falha ao buscar produtos:', err);  
+    container.innerHTML = '<div class="status-message">Ocorreu um erro ao carregar a loja. Tente novamente mais tarde.</div>';  
+  }  
+}  
+  
+loadProducts();  
+</script>  </body>  
 </html>
