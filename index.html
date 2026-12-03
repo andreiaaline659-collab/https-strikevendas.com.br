@@ -1,5 +1,4 @@
-<!DOCTYPE html>  
-<html lang="pt-BR">  
+<!DOCTYPE html>  <html lang="pt-BR">  
 <head>  
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
@@ -25,8 +24,7 @@ html{scroll-behavior:smooth}
 body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}  
 body.modal-open{overflow:hidden}  
 button,input{font:inherit}  
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}  
-
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}  /* Announcement + Header (mantidos) */
 .announcement{min-height:39px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 12px;text-align:center;color:#fff;background:linear-gradient(100deg,#a91527,#d91f32,#a91527);font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.18px}
 .announcement-seal{width:17px;height:17px;flex:0 0 17px}
 .header-shell{position:sticky;top:0;z-index:20;background:rgba(9,9,12,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
@@ -54,7 +52,7 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 .section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s;display:flex;flex-direction:column}
+.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s}
 .card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}
 .image-wrap{position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;background:#17151a;border-bottom:1px solid rgba(255,255,255,.07)}
 .product-image{width:100%;height:100%;display:block;object-fit:cover}
@@ -63,7 +61,7 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .placeholder-symbol{font-size:23px}
 .image-placeholder strong{font-size:11px;overflow-wrap:anywhere}
 .image-placeholder small{color:#c7a4a8;font-size:9px}
-.info{padding:10px 11px 11px;display:flex;flex-direction:column;flex:1;min-height:158px}
+.info{padding:10px 11px 11px;display:flex;flex-direction:column;min-height:158px}
 .name{min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;color:#eeeaf0}
 .price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .old{color:#85818a;font-size:9px;text-decoration:line-through}
@@ -79,7 +77,7 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .status-message{grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px}
 footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
 
-/* ========== CHECKOUT ========== */
+/* ========== CHECKOUT (novo modelo) ========== */
 .modal-backdrop{
 position:fixed;inset:0;z-index:100;
 display:none;align-items:flex-start;justify-content:center;
@@ -282,15 +280,38 @@ margin:0;padding-left:18px;font-size:11px;color:var(--muted);line-height:1.65;
 text-align:center;font-size:11px;color:#c9a35a;
 margin-top:12px;line-height:1.45;
 }
+
+/* Responsive /
+@media(max-width:480px){
+.announcement{min-height:39px;font-size:9px;gap:7px;padding:6px 8px}
+.announcement-seal{width:16px;height:16px;flex-basis:16px}
+header{padding:8px 10px}.avatar{width:35px;height:35px;flex-basis:35px}.brand{gap:8px}
+.brand-name{font-size:12px}.brand-sub{font-size:7px}.header-actions{gap:5px}
+.icon-button,.login-button{height:35px;min-width:35px;border-radius:9px}
+.login-button{min-width:56px;font-size:10px;padding:0 8px}.icon-button svg{width:17px;height:17px}
+main{padding:18px 11px 28px}.products{gap:10px}.info{min-height:151px;padding:9px}
+.name{font-size:10px;min-height:2.8em}.price-line{margin-top:7px;gap:4px}
+.old{font-size:8px}.discount{font-size:7px;padding:2px 5px}.price{font-size:13px}
+.pix{font-size:8px}.buy{min-height:35px;font-size:9px;gap:5px}
+.buy svg{width:16px;height:16px;flex-basis:16px}.section-heading h2{font-size:16px}
+.checkout-panel{margin:8px auto 30px}
+.checkout-screen{padding:6px 16px 20px}
+}
+@media(min-width:700px){
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.info{min-height:166px;padding:12px}.name{font-size:12px}
+.old{font-size:10px}.price{font-size:15px}.buy{min-height:38px;font-size:11px}
+}
+@media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){,::before,::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
+
 </head>  
 <body>  
 <div class="announcement">  
   <svg class="announcement-seal" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2 14.4 3l2.5-.2 1.2 2.2 2.2 1.2-.2 2.5.8 2.3-.8 2.4.2 2.5-2.2 1.2-1.2 2.2-2.5-.2-2.4.8-2.4-.8-2.5.2-1.2-2.2-2.2-1.2.2-2.5-.8-2.4.8-2.3-.2-2.5 2.2-1.2 1.2-2.2 2.5.2L12 2.2Z" fill="#fff"/><path d="m8.2 12.1 2.5 2.5 5.2-5.3" fill="none" stroke="#d51b30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>  
-  <span>VENDEDOR VERIFICADO • SUPORTE E ENTREGA AUTOMÁTICA!<br>SE NÃO FUNCIONAR, REEMBOLSO DO DINHEIRO!</span>  
-</div>  
-
-<div class="header-shell">  
+  <span>VENDEDOR VERIFICADO • TODOS OS XIT SÃO PERMANENTES!<br>SE NÃO FUNCIONAR, REEMBOLSO DO DINHEIRO!</span>  
+</div>  <div class="header-shell">  
   <header>  
     <div class="brand">  
       <div class="avatar"><img src="https://i.postimg.cc/9FFyk8pg/Screenshot-2026-11-14-22-33-09-484-com-instagram-android.jpg" alt="FREEARD OFC"></div>  
@@ -307,16 +328,14 @@ margin-top:12px;line-height:1.45;
       <button class="login-button" type="button" onclick="alert('Área de login em breve!')">Entrar</button>  
     </div>  
   </header>  
-</div>  
-
-<main>  
+</div>  <main>  
   <div class="intro">  
     <div class="section-topline">  
       <span class="eyebrow">FREEARD OFC · LOJA OFICIAL</span>  
       <span class="catalog-count">Produtos digitais</span>  
     </div>  
     <div class="section-heading">  
-      <h2>👇 PRODUTOS DISPONÍVEIS 👇</h2>  
+      <h2>👇 ANDROID HS SAFE PARA PRINCIPAL 👇</h2>  
       <p>Confira os produtos disponíveis e escolha o seu.</p>  
       <div class="section-mark"></div>  
     </div>  
@@ -324,131 +343,123 @@ margin-top:12px;line-height:1.45;
   <section class="products" id="products" aria-live="polite">  
     <div class="status-message">Carregando produtos...</div>  
   </section>  
-</main>  
-
-<footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>  
-
-<!-- ========== CHECKOUT ========== -->  
-<div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" onclick="backdropClose(event)">  
+</main>  <footer>© 2026 FREEARD OFC — Todos os direitos reservados.</footer>  <!-- ========== CHECKOUT ========== -->  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" onclick="backdropClose(event)">  
   <section class="checkout-panel">  
-    <button class="close-modal" type="button" aria-label="Fechar" onclick="closeCheckout()">×</button>  
-
-    <!-- Progress -->  
-    <div class="progress-bar">  
-      <div class="progress-line"><div class="progress-line-fill" id="progressFill"></div></div>  
-      <div class="progress-step done" id="step1">  
-        <div class="progress-dot">1</div>  
-        <div class="progress-label">Pedido</div>  
-      </div>  
-      <div class="progress-step active" id="step2">  
-        <div class="progress-dot">2</div>  
-        <div class="progress-label">Pagamento</div>  
-      </div>  
-      <div class="progress-step" id="step3">  
-        <div class="progress-dot">3</div>  
-        <div class="progress-label">Entrega</div>  
-      </div>  
-    </div>  
-
-    <!-- Tela 1: Carrinho + E-mail -->  
-    <div class="checkout-screen active" id="screenCart">  
-      <h2 class="checkout-title">Carrinho de compras</h2>  
-      <p class="checkout-subtitle">Confira o produto e informe o e-mail para receber a entrega.</p>  
-
-      <div class="cart-product" id="cartProductBox">  
-        <img class="cart-product-img" id="cartProductImg" src="" alt="" hidden>  
-        <div class="cart-product-info">  
-          <div class="cart-product-name" id="cartProductName">—</div>  
-          <div class="cart-product-meta">1 item • Entrega automática</div>  
-          <div class="cart-product-price" id="cartProductPrice">—</div>  
-        </div>  
-      </div>  
-
-      <div class="payment-method">  
-        <div class="payment-method-icon">PIX</div>  
-        <div class="payment-method-text">  
-          <strong>Pix</strong>  
-          <span>Aprovação imediata</span>  
-        </div>  
-      </div>  
-
-      <div class="field-group">  
-        <label class="field-label" for="customerEmail">E-mail para entrega</label>  
-        <input class="email-input" id="customerEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">  
-      </div>  
-      <div class="field-group">  
-        <label class="field-label" for="confirmEmail">Confirme o e-mail</label>  
-        <input class="email-input" id="confirmEmail" type="email" autocomplete="email" placeholder="Digite o e-mail novamente">  
-      </div>  
-
-      <div class="form-error" id="formError" role="alert"></div>  
-
-      <button class="primary-btn" type="button" id="btnGenerate" onclick="generatePayment()">  
-        Gerar pagamento  
-      </button>  
-    </div>  
-
-    <!-- Tela 2: Pagamento Pix -->  
-    <div class="checkout-screen" id="screenPayment">  
-      <h2 class="checkout-title">Pague com Pix</h2>  
-      <div class="pix-timer" id="pixTimer">23:59:59</div>  
-
-      <div class="qr-box">  
-        <div id="pixQr"></div>  
-      </div>  
-
-      <div class="field-label" style="margin-bottom:6px">Pix Copia e Cola</div>  
-      <div class="pix-copy-row">  
-        <textarea class="pix-code" id="pixPayload" readonly rows="3"></textarea>  
-        <button class="copy-btn" type="button" onclick="copyPix()">Copiar</button>  
-      </div>  
-      <div class="copy-feedback" id="copyFeedback"></div>  
-
-      <div class="order-resume">  
-        <div class="order-resume-row">  
-          <span class="order-resume-label">Produto</span>  
-          <span class="order-resume-value" id="resumeProductName">—</span>  
-        </div>  
-        <div class="order-resume-row">  
-          <span class="order-resume-label">E-mail</span>  
-          <span class="order-resume-value" id="resumeEmail">—</span>  
-        </div>  
-        <div class="order-resume-row">  
-          <span class="order-resume-label">Método</span>  
-          <span class="order-resume-value">Pix</span>  
-        </div>  
-        <div class="order-resume-total">  
-          <span>Total a pagar</span>  
-          <strong id="resumeTotal">—</strong>  
-        </div>  
-      </div>  
-
-      <div class="how-to-pay">  
-        <h4>Como pagar com o Pix</h4>  
-        <ol>  
-          <li>Copie o código Pix ou escaneie o QR Code com o app do seu banco.</li>  
-          <li>Confirme o valor e finalize a transferência para <strong>"Gabriel Augusto"</strong>.</li>  
-          <li>O pagamento é aprovado automaticamente em poucos segundos.</li>  
-          <li>Seu produto chega no e-mail informado. Confira também a caixa de spam.</li>  
-        </ol>  
-      </div>  
-
-      <button class="primary-btn" type="button" id="btnPaid" onclick="markAsPaid()">  
-        Já paguei  
-      </button>  
-      <div class="waiting-note" id="waitingNote" hidden>  
-        Ainda não identificamos seu pagamento. Se você acabou de pagar, aguarde alguns instantes.  
-      </div>  
-      <button class="secondary-btn" type="button" onclick="backToCart()">Voltar</button>  
-    </div>
-
-  </section>  
+    <button class="close-modal" type="button" aria-label="Fechar" onclick="closeCheckout()">×</button>  <!-- Progress -->  
+<div class="progress-bar">  
+  <div class="progress-line"><div class="progress-line-fill" id="progressFill"></div></div>  
+  <div class="progress-step done" id="step1">  
+    <div class="progress-dot">1</div>  
+    <div class="progress-label">Pedido</div>  
+  </div>  
+  <div class="progress-step active" id="step2">  
+    <div class="progress-dot">2</div>  
+    <div class="progress-label">Pagamento</div>  
+  </div>  
+  <div class="progress-step" id="step3">  
+    <div class="progress-dot">3</div>  
+    <div class="progress-label">Entrega</div>  
+  </div>  
 </div>  
 
-<script>  
+<!-- Tela 1: Carrinho + E-mail -->  
+<div class="checkout-screen active" id="screenCart">  
+  <h2 class="checkout-title">Carrinho de compras</h2>  
+  <p class="checkout-subtitle">Confira o produto e informe o e-mail para receber a entrega.</p>  
+
+  <div class="cart-product" id="cartProductBox">  
+    <img class="cart-product-img" id="cartProductImg" src="" alt="" hidden>  
+    <div class="cart-product-info">  
+      <div class="cart-product-name" id="cartProductName">—</div>  
+      <div class="cart-product-meta">1 item • Entrega automática</div>  
+      <div class="cart-product-price" id="cartProductPrice">—</div>  
+    </div>  
+  </div>  
+
+  <div class="payment-method">  
+    <div class="payment-method-icon">PIX</div>  
+    <div class="payment-method-text">  
+      <strong>Pix</strong>  
+      <span>Aprovação imediata</span>  
+    </div>  
+  </div>  
+
+  <div class="field-group">  
+    <label class="field-label" for="customerEmail">E-mail para entrega</label>  
+    <input class="email-input" id="customerEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">  
+  </div>  
+  <div class="field-group">  
+    <label class="field-label" for="confirmEmail">Confirme o e-mail</label>  
+    <input class="email-input" id="confirmEmail" type="email" autocomplete="email" placeholder="Digite o e-mail novamente">  
+  </div>  
+
+  <div class="form-error" id="formError" role="alert"></div>  
+
+  <button class="primary-btn" type="button" id="btnGenerate" onclick="generatePayment()">  
+    Gerar pagamento  
+  </button>  
+</div>  
+
+<!-- Tela 2: Pagamento Pix -->  
+<div class="checkout-screen" id="screenPayment">  
+  <h2 class="checkout-title">Pague com Pix</h2>  
+  <div class="pix-timer" id="pixTimer">23:59:59</div>  
+
+  <div class="qr-box">  
+    <div id="pixQr"></div>  
+  </div>  
+
+  <div class="field-label" style="margin-bottom:6px">Pix Copia e Cola</div>  
+  <div class="pix-copy-row">  
+    <textarea class="pix-code" id="pixPayload" readonly rows="3"></textarea>  
+    <button class="copy-btn" type="button" onclick="copyPix()">Copiar</button>  
+  </div>  
+  <div class="copy-feedback" id="copyFeedback"></div>  
+
+  <div class="order-resume">  
+    <div class="order-resume-row">  
+      <span class="order-resume-label">Produto</span>  
+      <span class="order-resume-value" id="resumeProductName">—</span>  
+    </div>  
+    <div class="order-resume-row">  
+      <span class="order-resume-label">E-mail</span>  
+      <span class="order-resume-value" id="resumeEmail">—</span>  
+    </div>  
+    <div class="order-resume-row">  
+      <span class="order-resume-label">Método</span>  
+      <span class="order-resume-value">Pix</span>  
+    </div>  
+    <div class="order-resume-total">  
+      <span>Total a pagar</span>  
+      <strong id="resumeTotal">—</strong>  
+    </div>  
+  </div>  
+
+  <div class="how-to-pay">  
+    <h4>Como pagar com o Pix</h4>  
+    <ol>  
+      <li>Copie o código Pix ou escaneie o QR Code com o app do seu banco.</li>  
+      <li>Confirme o valor e finalize a transferência.</li>  
+      <li>O pagamento é aprovado automaticamente em poucos segundos.</li>  
+      <li>Seu produto chega no e-mail informado. Confira também a caixa de spam.</li>  
+    </ol>  
+  </div>  
+
+  <button class="primary-btn" type="button" id="btnPaid" onclick="markAsPaid()">  
+    Já paguei  
+  </button>  
+  <div class="waiting-note" id="waitingNote" hidden>  
+    Ainda não identificamos seu pagamento. Se você acabou de pagar, aguarde alguns instantes.  
+  </div>  
+  <button class="secondary-btn" type="button" onclick="backToCart()">Voltar</button>  
+</div>
+
+  </section>  
+</div>  <script>  
 const SUPABASE_URL = 'https://uvmlovadmbyiuvjogepv.supabase.co';  
 const SUPABASE_KEY = 'sb_publishable_4eUg8dwrnmVZCcCQiEANvA_DgXwvOST';  
   
+/* Dados da chave Pix informada pelo proprietário da loja. */  
 const PIX_KEY = '28bc4051-cfa1-4c65-b083-4f5baf8c62d1';  
 const PIX_RECEIVER_NAME = 'Gabriel Augusto';  
 const PIX_RECEIVER_CITY = 'Santa Luzia';  
@@ -476,79 +487,12 @@ function productPrice(product){
   return base;  
 }  
 function searchNotice(){ alert('A pesquisa será disponibilizada em breve!'); }  
-function cartNotice(){ alert('Clique no botão "Comprar agora" em um dos produtos para abrir o carrinho.'); }  
-
-function renderProduct(product, index){  
-  const price = Number(product.price);  
-  const promo = product.promo_price == null ? null : Number(product.promo_price);  
-  const hasPromo = Number.isFinite(promo) && promo > 0 && Number.isFinite(price) && promo < price;  
-  const name = escapeHTML(product.name);  
-  
-  const image = product.image_url ? `  
-    <div class="image-wrap">  
-      <img class="product-image" src="${escapeHTML(product.image_url)}" alt="${name}" loading="lazy"  
-        onerror="this.hidden=true;this.nextElementSibling.hidden=false">  
-      <div class="image-placeholder" hidden><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div>  
-    </div>` : `  
-    <div class="image-wrap"><div class="image-placeholder"><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>`;  
-  
-  const priceLine = hasPromo ? `  
-    <div class="price-line">  
-      <span class="old">${formatPrice(price)}</span>  
-      <span class="discount">  
-        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 3h7M6 1l3 2-3 2M10 9H3M6 7l-3 2 3 2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>  
-        ${Math.round((1 - promo / price) * 100)}% OFF  
-      </span>  
-    </div>` : `<div class="price-line"><span class="old" style="visibility:hidden">R$ 0,00</span></div>`;  
-  
-  return `<article class="card">${image}<div class="info">  
-    <div class="name">${name}</div>${priceLine}  
-    <div class="price">${formatPrice(hasPromo ? promo : price)}</div>  
-    <div class="pix">À vista no Pix</div>  
-    <div class="buttons">  
-      <button class="buy" type="button" data-product-index="${index}">  
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg>  
-        Comprar agora  
-      </button>  
-    </div>  
-  </div></article>`;  
-}  
-  
-async function loadProducts(){  
-  const container = document.getElementById('products');  
-  try{  
-    const {data, error} = await supabaseClient.from('products')  
-      .select('id,name,description,price,image_url,promo_price,published,created_at')  
-      .eq('published', true)  
-      .order('created_at', {ascending: true});  
-  
-    if(error){  
-      console.error('Erro ao carregar produtos:', error);  
-      container.innerHTML = '<div class="status-message">Não foi possível carregar os produtos. Verifique as permissões da tabela no Supabase.</div>';  
-      return;  
-    }  
-    if(!data || data.length === 0){  
-      container.innerHTML = '<div class="status-message">Nenhum produto publicado foi encontrado.</div>';  
-      return;  
-    }  
-  
-    container.innerHTML = data.map((product, index) => renderProduct(product, index)).join('');  
-    container.querySelectorAll('[data-product-index]').forEach(button => {  
-      button.addEventListener('click', () => {  
-        const product = data[Number(button.dataset.productIndex)];  
-        if(product) openCheckout(product);  
-      });  
-    });  
-  } catch(err){  
-    console.error('Falha ao buscar produtos:', err);  
-    container.innerHTML = '<div class="status-message">Ocorreu um erro ao carregar a loja. Tente novamente mais tarde.</div>';  
-  }  
-}  
+function cartNotice(){ alert('O carrinho visual está pronto. A integração das funções do carrinho ainda precisa ser feita.'); }  
   
 function openCheckout(product){  
   const amount = productPrice(product);  
   if(!Number.isFinite(amount) || amount <= 0){  
-    alert('Este produto está sem um preço válido.');  
+    alert('Este produto está sem um preço válido. Avise o responsável pela loja.');  
     return;  
   }  
   selectedProduct = {  
@@ -557,6 +501,7 @@ function openCheckout(product){
     image: product.image_url || ''  
   };  
   
+  // Preenche cart  
   document.getElementById('cartProductName').textContent = selectedProduct.name;  
   document.getElementById('cartProductPrice').textContent = formatPrice(amount);  
   const img = document.getElementById('cartProductImg');  
@@ -575,6 +520,7 @@ function openCheckout(product){
   document.getElementById('btnPaid').disabled = false;  
   document.getElementById('btnPaid').textContent = 'Já paguei';  
   
+  // Reset screens  
   showScreen('cart');  
   updateProgress(1);  
   
@@ -658,8 +604,174 @@ function buildPixPayload(amount){
 }  
   
 function startTimer(){  
-  let total = 24 * 60 * 60 - 1;  
+  let total = 24 * 60 * 60 - 1; // quase 24h  
   const el = document.getElementById('pixTimer');  
   clearInterval(timerInterval);  
   function tick(){  
-    const
+    const h = String(Math.floor(total / 3600)).padStart(2,'0');  
+    const m = String(Math.floor((total % 3600) / 60)).padStart(2,'0');  
+    const s = String(total % 60).padStart(2,'0');  
+    el.textContent = `${h}:${m}:${s}`;  
+    if(total <= 0){ clearInterval(timerInterval); return; }  
+    total--;  
+  }  
+  tick();  
+  timerInterval = setInterval(tick, 1000);  
+}  
+  
+function generatePayment(){  
+  if(!selectedProduct) return;  
+  const email = document.getElementById('customerEmail').value.trim();  
+  const confirm = document.getElementById('confirmEmail').value.trim();  
+  const error = document.getElementById('formError');  
+  error.textContent = '';  
+  
+  if(!email || !confirm){  
+    error.textContent = 'Preencha os dois campos de e-mail.';  
+    return;  
+  }  
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){  
+    error.textContent = 'Digite um endereço de e-mail válido.';  
+    return;  
+  }  
+  if(email.toLowerCase() !== confirm.toLowerCase()){  
+    error.textContent = 'Os e-mails não são iguais. Confira e tente novamente.';  
+    return;  
+  }  
+  
+  try{  
+    currentPixPayload = buildPixPayload(selectedProduct.amount);  
+  
+    document.getElementById('resumeProductName').textContent = selectedProduct.name;  
+    document.getElementById('resumeEmail').textContent = email;  
+    document.getElementById('resumeTotal').textContent = formatPrice(selectedProduct.amount);  
+    document.getElementById('pixPayload').value = currentPixPayload;  
+    document.getElementById('copyFeedback').textContent = '';  
+    document.getElementById('waitingNote').hidden = true;  
+    document.getElementById('btnPaid').disabled = false;  
+    document.getElementById('btnPaid').textContent = 'Já paguei';  
+  
+    const qr = document.getElementById('pixQr');  
+    qr.innerHTML = '';  
+    if(window.QRCode){  
+      new QRCode(qr, {  
+        text: currentPixPayload,  
+        width: 200,  
+        height: 200,  
+        colorDark: '#000000',  
+        colorLight: '#ffffff',  
+        correctLevel: QRCode.CorrectLevel.M  
+      });  
+    } else {  
+      qr.textContent = 'Use o código Pix Copia e Cola abaixo.';  
+      qr.style.color = '#111';  
+      qr.style.fontSize = '12px';  
+      qr.style.textAlign = 'center';  
+    }  
+  
+    showScreen('payment');  
+    updateProgress(2);  
+    startTimer();  
+  } catch(err){  
+    console.error(err);  
+    error.textContent = 'Não foi possível montar o Pix. Confira a configuração da chave Pix.';  
+  }  
+}  
+  
+async function copyPix(){  
+  const feedback = document.getElementById('copyFeedback');  
+  try{  
+    await navigator.clipboard.writeText(currentPixPayload);  
+    feedback.textContent = 'Código Pix copiado.';  
+  } catch(err){  
+    const field = document.getElementById('pixPayload');  
+    field.focus();  
+    field.select();  
+    const copied = document.execCommand('copy');  
+    feedback.textContent = copied ? 'Código Pix copiado.' : 'Selecione e copie o código manualmente.';  
+  }  
+}  
+  
+function markAsPaid(){  
+  const btn = document.getElementById('btnPaid');  
+  const note = document.getElementById('waitingNote');  
+  btn.disabled = true;  
+  btn.textContent = 'Verificando...';  
+  note.hidden = false;  
+  
+  // Simula verificação (você pode integrar com webhook real depois)  
+  clearTimeout(waitingTimeout);  
+  waitingTimeout = setTimeout(() => {  
+    btn.textContent = 'Aguardando confirmação';  
+    note.textContent = 'Ainda não identificamos seu pagamento. Se você acabou de pagar, aguarde alguns instantes.';  
+  }, 4000);  
+}  
+  
+function renderProduct(product, index){  
+  const price = Number(product.price);  
+  const promo = product.promo_price == null ? null : Number(product.promo_price);  
+  const hasPromo = Number.isFinite(promo) && promo > 0 && Number.isFinite(price) && promo < price;  
+  const name = escapeHTML(product.name);  
+  const image = product.image_url ? `  
+    <div class="image-wrap">  
+      <img class="product-image" src="${escapeHTML(product.image_url)}" alt="${name}" loading="lazy"  
+        onerror="this.hidden=true;this.nextElementSibling.hidden=false">  
+      <div class="image-placeholder" hidden><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div>  
+    </div>` : `  
+    <div class="image-wrap"><div class="image-placeholder"><span class="placeholder-symbol">⚡</span><strong>${name}</strong><small>FREEARD OFC</small></div></div>`;  
+  const priceLine = hasPromo ? `  
+    <div class="price-line">  
+      <span class="old">${formatPrice(price)}</span>  
+      <span class="discount">  
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 3h7M6 1l3 2-3 2M10 9H3M6 7l-3 2 3 2"/></svg>  
+        ${Math.round((1 - promo / price) * 100)}% OFF  
+      </span>  
+    </div>` : `<div class="price-line"><span class="old" style="visibility:hidden">R$ 0,00</span></div>`;  
+  
+  return `<article class="card">${image}<div class="info">  
+    <div class="name">${name}</div>${priceLine}  
+    <div class="price">${formatPrice(hasPromo ? promo : price)}</div>  
+    <div class="pix">À vista no Pix</div>  
+    <div class="buttons">  
+      <button class="buy" type="button" data-product-index="${index}">  
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2l2.2 12.1a2 2 0 0 0 2 1.6h9.1a2 2 0 0 0 1.9-1.5L21 8H6"/></svg>  
+        Comprar agora  
+      </button>  
+    </div>  
+  </div></article>`;  
+}  
+  
+async function loadProducts(){  
+  const container = document.getElementById('products');  
+  try{  
+    const {data, error} = await supabaseClient.from('products')  
+      .select('id,name,description,price,image_url,promo_price,published,created_at')  
+      .eq('published', true)  
+      .order('created_at', {ascending: true});  
+  
+    if(error){  
+      console.error('Erro ao carregar produtos:', error);  
+      container.innerHTML = '<div class="status-message">Não foi possível carregar os produtos. Verifique as permissões da tabela no Supabase.</div>';  
+      return;  
+    }  
+    if(!data || data.length === 0){  
+      container.innerHTML = '<div class="status-message">Nenhum produto publicado foi encontrado.</div>';  
+      return;  
+    }  
+  
+    container.innerHTML = data.map((product, index) => renderProduct(product, index)).join('');  
+    container.querySelectorAll('[data-product-index]').forEach(button => {  
+      button.addEventListener('click', () => {  
+        const product = data[Number(button.dataset.productIndex)];  
+        if(product) openCheckout(product);  
+      });  
+    });  
+  } catch(err){  
+    console.error('Falha ao buscar produtos:', err);  
+    container.innerHTML = '<div class="status-message">Ocorreu um erro ao carregar a loja. Tente novamente mais tarde.</div>';  
+  }  
+}  
+  
+loadProducts();  
+</script>  </body>  
+</html>
