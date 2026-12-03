@@ -62,10 +62,51 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .old{color:#85818a;font-size:9px;text-decoration:line-through}
 .discount{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;color:var(--green);background:rgba(39,139,94,.10);border:1px solid rgba(88,180,135,.24);font-size:8px;font-weight:750;text-decoration:none}
 .discount svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.price-row-flex{display:flex;align-items:baseline;justify-content:space-between;margin-top:2px}
-.price{color:#f1eef1;font-size:13px;font-weight:800;letter-spacing:0}
-.pix-tag-inline{display:inline-flex;align-items:center;gap:3px;color:var(--muted);font-size:8px}
-.pix-tag-inline svg{width:10px;height:10px;fill:var(--green)}
+
+/* PREÇO, PIX E SÍMBOLO NO MODELO DA IMAGEM */
+.price-row-flex{
+  display:grid;
+  grid-template-columns:1fr 42px;
+  grid-template-rows:auto auto;
+  align-items:center;
+  column-gap:8px;
+  row-gap:2px;
+  margin-top:3px;
+}
+.price{
+  grid-column:1;
+  grid-row:1;
+  color:#f1eef1;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:0;
+}
+.pix-tag-inline{
+  grid-column:1;
+  grid-row:2;
+  display:block;
+  color:#fff;
+  font-size:11px;
+  line-height:1.35;
+  margin-top:1px;
+}
+.pix-symbol{
+  grid-column:2;
+  grid-row:1 / span 2;
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(0,190,170,.25);
+  border-radius:9px;
+  background:rgba(0,190,170,.09);
+}
+.pix-symbol svg{
+  width:23px;
+  height:23px;
+  display:block;
+}
 .buttons{display:flex;margin-top:auto;padding-top:11px}
 .buy{width:100%;min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;background:var(--red);font-size:10px;font-weight:750;cursor:pointer;transition:background .18s,transform .18s}
 .buy svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -645,7 +686,7 @@ function markAsPaid(){
   },4000);
 }
 
-/* FUNÇÃO CORRIGIDA: botão Comprar agora abre os detalhes do produto */
+/* CARTÃO DO PRODUTO COM SÍMBOLO TURQUESA NO CANTO */
 function renderProduct(product,index){
   const price = Number(product.price);
   const promo = product.promo_price == null ? null : Number(product.promo_price);
@@ -686,9 +727,11 @@ function renderProduct(product,index){
       ${priceLineHtml}
       <div class="price-row-flex">
         <span class="price">${formatPrice(finalPrice)}</span>
-        <span class="pix-tag-inline">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-2 14.5-4-4 1.4-1.4L10 13.7l6.6-6.6L18 8.5Z"/></svg>
-          À vista no Pix
+        <span class="pix-tag-inline">À vista no Pix</span>
+        <span class="pix-symbol" aria-label="Pix">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+            <path fill="#00BFAF" d="M16.1 4.8c2.1-2.1 5.5-2.1 7.6 0l4.2 4.2-4.6 4.6a4.1 4.1 0 0 1-5.8 0l-4.6-4.6 3.2-4.2Zm15.8 0 4.2 4.2-4.6 4.6a4.1 4.1 0 0 1-5.8 0l-4.6-4.6 4.2-4.2c1.8-2.1 5.2-2.1 6.6 0ZM9.4 16.1l4.2-4.2 4.6 4.6a4.1 4.1 0 0 1 0 5.8l-4.6 4.6-4.2-4.2c-2.1-1.8-2.1-5.2 0-6.6Zm29.2 0c2.1 2.1 2.1 5.5 0 7.6l-4.2 4.2-4.6-4.6a4.1 4.1 0 0 1 0-5.8l4.6-4.6 4.2 3.2ZM16.1 31.9l4.6-4.6a4.1 4.1 0 0 1 5.8 0l4.6 4.6-4.2 4.2c-2.1 2.1-5.5 2.1-7.6 0l-3.2-4.2Zm-6.7-6.7 4.2-4.2 4.6 4.6a4.1 4.1 0 0 1 0 5.8l-4.6 4.6-4.2-4.2c-2.1-2.1-2.1-5.5 0-6.6Zm29.2 0c2.1 2.1 2.1 5.5 0 7.6l-4.2 4.2-4.6-4.6a4.1 4.1 0 0 1 0-5.8l4.6-4.6 4.2 3.2Z"/>
+          </svg>
         </span>
       </div>
       <div class="buttons">
@@ -700,10 +743,8 @@ function renderProduct(product,index){
     </div>
   `;
 
-  // Clicar na imagem ou no card abre os detalhes.
   card.addEventListener('click',() => openProductDetail(product));
 
-  // Clicar no botão também abre os detalhes do produto correto.
   const buyButton = card.querySelector('.buy');
   buyButton.addEventListener('click',(event) => {
     event.stopPropagation();
