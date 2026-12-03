@@ -54,7 +54,7 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 .section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s}
+.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s;display:flex;flex-direction:column}
 .card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}
 .image-wrap{position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;background:#17151a;border-bottom:1px solid rgba(255,255,255,.07)}
 .product-image{width:100%;height:100%;display:block;object-fit:cover}
@@ -63,7 +63,7 @@ main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .placeholder-symbol{font-size:23px}
 .image-placeholder strong{font-size:11px;overflow-wrap:anywhere}
 .image-placeholder small{color:#c7a4a8;font-size:9px}
-.info{padding:10px 11px 11px;display:flex;flex-direction:column;min-height:158px}
+.info{padding:10px 11px 11px;display:flex;flex-direction:column;flex:1;min-height:158px}
 .name{min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;color:#eeeaf0}
 .price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .old{color:#85818a;font-size:9px;text-decoration:line-through}
@@ -340,7 +340,7 @@ margin-top:12px;line-height:1.45;
         <div class="progress-dot">1</div>  
         <div class="progress-label">Pedido</div>  
       </div>  
-      <div class="progress-step active" id="step2">  
+      <div class="progress-step" id="step2">  
         <div class="progress-dot">2</div>  
         <div class="progress-label">Pagamento</div>  
       </div>  
@@ -489,7 +489,7 @@ async function loadProducts(){
     }
     
     container.innerHTML = '';
-    data.forEach((product, index) => {
+    data.forEach((product) => {
       const price = Number(product.price);
       const promo = product.promo_price == null ? null : Number(product.promo_price);
       const hasPromo = Number.isFinite(promo) && promo > 0 && Number.isFinite(price) && promo < price;
