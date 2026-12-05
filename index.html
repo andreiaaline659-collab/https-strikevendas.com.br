@@ -21,109 +21,161 @@ body{margin:0;color:var(--text);background:var(--bg);font-family:Inter,Arial,Hel
 body.modal-open{overflow:hidden}
 button,input{font:inherit}
 button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.announcement{min-height:39px;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 12px;text-align:center;color:#fff;background:linear-gradient(100deg,#a91527,#d91f32,#a91527);font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.18px}
+
+.announcement{
+  min-height:39px;display:flex;align-items:center;justify-content:center;
+  gap:9px;padding:7px 12px;text-align:center;color:#fff;
+  background:linear-gradient(100deg,#a91527,#d91f32,#a91527);
+  font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.18px
+}
 .announcement-seal{width:17px;height:17px;flex:0 0 17px}
-.header-shell{position:sticky;top:0;z-index:20;background:rgba(9,9,12,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-header{max-width:1160px;margin:auto;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.header-shell{
+  position:sticky;top:0;z-index:20;background:rgba(9,9,12,.97);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(14px)
+}
+header{
+  max-width:1160px;margin:auto;padding:11px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.avatar{width:40px;height:40px;flex:0 0 40px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#15151b}
+.avatar{
+  width:40px;height:40px;flex:0 0 40px;border-radius:10px;
+  overflow:hidden;border:1px solid var(--line);background:#15151b
+}
 .avatar img{width:100%;height:100%;display:block;object-fit:cover}
-.brand-name{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:14px;font-weight:850;letter-spacing:.1px}
+.brand-name{
+  display:flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:14px;font-weight:850;letter-spacing:.1px
+}
 .verified-badge{width:16px;height:16px;flex:0 0 16px}
 .brand-sub{margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:.65px}
+
 .header-actions{display:flex;align-items:center;gap:8px}
-.icon-button,.login-button{width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.11);border-radius:10px;color:#f7f5f6;background:#121216;cursor:pointer;transition:background .18s,border-color .18s}
-.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-button,.login-button{
+  width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.11);border-radius:10px;
+  color:#f7f5f6;background:#121216;cursor:pointer;
+  transition:background .18s,border-color .18s
+}
+.icon-button svg{
+  width:19px;height:19px;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
 .icon-button:hover,.login-button:hover{border-color:rgba(255,255,255,.28);background:#1a1a20}
 .cart-button{background:var(--red);border-color:var(--red)}
 .cart-button:hover{background:var(--red-hover);border-color:var(--red-hover)}
 .login-button{width:auto;min-width:70px;padding:0 13px;font-size:11px;font-weight:750}
+
 main{max-width:1160px;margin:auto;padding:24px 16px 38px}
 .intro{margin:0 2px 17px}
 .section-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
 .eyebrow{color:#d8a0a6;font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
 .catalog-count{color:var(--muted);font-size:9px;white-space:nowrap}
-.section-heading h2{margin:0;font-size:clamp(17px,2.5vw,22px);font-weight:850;line-height:1.3;letter-spacing:-.25px;text-transform:uppercase}
+.section-heading h2{
+  margin:0;font-size:clamp(17px,2.5vw,22px);font-weight:850;
+  line-height:1.3;letter-spacing:-.25px;text-transform:uppercase
+}
 .section-heading p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
 .section-mark{width:38px;height:2px;margin-top:12px;border-radius:10px;background:var(--red)}
+
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#101014;transition:border-color .18s,transform .18s;display:flex;flex-direction:column;cursor:pointer}
+.card{
+  min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;background:#101014;
+  transition:border-color .18s,transform .18s;
+  display:flex;flex-direction:column;cursor:pointer
+}
 .card:hover{border-color:rgba(217,31,50,.45);transform:translateY(-2px)}
-.image-wrap{position:relative;width:100%;aspect-ratio:1.78/1;overflow:hidden;background:#17151a;border-bottom:1px solid rgba(255,255,255,.07)}
+
+.image-wrap{
+  position:relative;width:100%;aspect-ratio:1.78/1;
+  overflow:hidden;background:#17151a;border-bottom:1px solid rgba(255,255,255,.07)
+}
 .product-image{width:100%;height:100%;display:block;object-fit:cover}
-.image-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:10px;text-align:center;background:radial-gradient(circle at 50% 40%,#29151b,#111115 75%)}
+.image-placeholder{
+  position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:7px;padding:10px;
+  text-align:center;background:radial-gradient(circle at 50% 40%,#29151b,#111115 75%)
+}
 .image-placeholder[hidden]{display:none}
 .placeholder-symbol{font-size:23px}
 .image-placeholder strong{font-size:11px;overflow-wrap:anywhere}
 .image-placeholder small{color:#c7a4a8;font-size:9px}
+
 .info{padding:10px 11px 11px;display:flex;flex-direction:column;flex:1}
-.name{min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;color:#eeeaf0}
+.name{
+  min-height:2.65em;font-size:11px;font-weight:750;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;overflow-wrap:anywhere;text-transform:uppercase;color:#eeeaf0
+}
 .price-line{min-height:19px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .old{color:#85818a;font-size:9px;text-decoration:line-through}
-.discount{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:5px;color:var(--green);background:rgba(39,139,94,.10);border:1px solid rgba(88,180,135,.24);font-size:8px;font-weight:750;text-decoration:none}
+.discount{
+  display:inline-flex;align-items:center;gap:3px;padding:2px 6px;
+  border-radius:5px;color:var(--green);background:rgba(39,139,94,.10);
+  border:1px solid rgba(88,180,135,.24);font-size:8px;font-weight:750;text-decoration:none
+}
 .discount svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-/* PREÇO, PIX E SÍMBOLO AJUSTADO PARA 10x10px */
 .price-row-flex{
-  display:grid;
-  grid-template-columns:1fr 42px;
-  grid-template-rows:auto auto;
-  align-items:center;
-  column-gap:8px;
-  row-gap:2px;
-  margin-top:3px;
+  display:grid;grid-template-columns:1fr 42px;grid-template-rows:auto auto;
+  align-items:center;column-gap:8px;row-gap:2px;margin-top:3px
 }
-.price{
-  grid-column:1;
-  grid-row:1;
-  color:#f1eef1;
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:0;
-}
-.pix-tag-inline{
-  grid-column:1;
-  grid-row:2;
-  display:block;
-  color:#fff;
-  font-size:11px;
-  line-height:1.35;
-  margin-top:1px;
-}
+.price{grid-column:1;grid-row:1;color:#f1eef1;font-size:13px;font-weight:800;letter-spacing:0}
+.pix-tag-inline{grid-column:1;grid-row:2;display:block;color:#fff;font-size:11px;line-height:1.35;margin-top:1px}
+
+/* SÍMBOLO PIX AJUSTADO EXATAMENTE PARA 10x10 PIXELS */
 .pix-symbol{
-  grid-column:2;
-  grid-row:1 / span 2;
-  width:42px;
-  height:42px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid rgba(0,190,170,.25);
-  border-radius:9px;
-  background:rgba(0,190,170,.09);
+  grid-column:2;grid-row:1 / span 2;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(0,190,170,.25);border-radius:9px;background:rgba(0,190,170,.09)
 }
-.pix-symbol img{
-  width:10px;
-  height:10px;
-  display:block;
-  object-fit:contain;
-}
+.pix-symbol img{width:10px;height:10px;display:block;object-fit:contain}
+
 .buttons{display:flex;margin-top:auto;padding-top:11px}
-.buy{width:100%;min-height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.06);border-radius:7px;color:#fff;background:var(--red);font-size:10px;font-weight:750;cursor:pointer;transition:background .18s,transform .18s}
+.buy{
+  width:100%;min-height:34px;display:flex;align-items:center;
+  justify-content:center;gap:6px;border:1px solid rgba(255,255,255,.06);
+  border-radius:7px;color:#fff;background:var(--red);font-size:10px;
+  font-weight:750;cursor:pointer;transition:background .18s,transform .18s
+}
 .buy svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .buy:hover{background:var(--red-hover)}
-.status-message{grid-column:1/-1;padding:25px 14px;color:var(--muted);text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px}
+
+.status-message{
+  grid-column:1/-1;padding:25px 14px;color:var(--muted);
+  text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:10px;font-size:12px
+}
+
 footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-height:1.7;border-top:1px solid var(--line)}
-.modal-backdrop{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding:12px;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);overflow-y:auto}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;
+  justify-content:center;padding:12px;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);overflow-y:auto
+}
 .modal-backdrop.visible{display:flex}
-.checkout-panel{position:relative;width:min(100%,460px);margin:20px auto 40px;border:1px solid rgba(255,255,255,.10);border-radius:16px;background:#0f0f13;box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden}
-.close-modal{position:absolute;top:14px;right:14px;z-index:5;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;color:#fff;background:#1b1b21;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.checkout-panel{
+  position:relative;width:min(100%,460px);margin:20px auto 40px;
+  border:1px solid rgba(255,255,255,.10);border-radius:16px;background:#0f0f13;
+  box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden
+}
+.close-modal{
+  position:absolute;top:14px;right:14px;z-index:5;width:34px;height:34px;
+  border:1px solid var(--line);border-radius:9px;color:#fff;background:#1b1b21;
+  font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center
+}
 .close-modal:hover{background:#25252d}
+
 .breadcrumb{padding:16px 20px 0;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .breadcrumb span{color:#fff}
+
 .progress-bar{display:flex;align-items:center;justify-content:center;gap:0;padding:22px 20px 8px;position:relative}
 .progress-step{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;position:relative;z-index:2}
-.progress-dot{width:22px;height:22px;border-radius:50%;background:#2a2a32;border:2px solid #3a3a45;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#888;transition:all .25s}
+.progress-dot{
+  width:22px;height:22px;border-radius:50%;background:#2a2a32;border:2px solid #3a3a45;
+  display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#888;transition:all .25s
+}
 .progress-step.active .progress-dot{background:var(--red);border-color:var(--red);color:#fff}
 .progress-step.done .progress-dot{background:#2ecc71;border-color:#2ecc71;color:#fff}
 .progress-label{font-size:10px;color:#777;font-weight:600;text-align:center}
@@ -131,10 +183,12 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .progress-step.done .progress-label{color:#2ecc71}
 .progress-line{position:absolute;top:32px;left:18%;right:18%;height:2px;background:#2a2a32;z-index:1}
 .progress-line-fill{height:100%;background:linear-gradient(90deg,#2ecc71,var(--red));width:0;transition:width .35s ease}
+
 .checkout-screen{padding:12px 20px 24px;display:none}
 .checkout-screen.active{display:block}
 .checkout-title{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.3px}
 .checkout-subtitle{margin:0 0 16px;color:var(--muted);font-size:11px;line-height:1.45}
+
 .detail-sold-count{font-size:11px;color:var(--muted);margin-bottom:6px}
 .detail-product-name{font-size:15px;font-weight:800;line-height:1.35;margin-bottom:12px;text-transform:uppercase}
 .detail-img-box{width:100%;aspect-ratio:1.78/1;border-radius:10px;overflow:hidden;background:#17151a;margin-bottom:12px;border:1px solid var(--line)}
@@ -143,44 +197,66 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .detail-old-price{font-size:10px;color:var(--muted);text-decoration:line-through;display:block}
 .detail-row-flex{display:flex;align-items:center;gap:8px;margin-top:2px}
 .detail-main-price{font-size:20px;font-weight:850;color:#fff}
-.detail-auto-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:rgba(217,31,50,.12);border:1px solid rgba(217,31,50,.3);border-radius:6px;font-size:9px;font-weight:750;color:#ff8a95}
+.detail-auto-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;
+  background:rgba(217,31,50,.12);border:1px solid rgba(217,31,50,.3);
+  border-radius:6px;font-size:9px;font-weight:750;color:#ff8a95
+}
 .detail-stock-box{background:#15151b;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .detail-stock-title{font-size:10px;color:var(--muted);margin-bottom:2px}
 .detail-stock-val{font-size:13px;font-weight:800;color:#fff}
+
 .qty-selector-row{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#15151b;overflow:hidden;margin-bottom:12px}
 .qty-btn{width:44px;height:42px;background:transparent;border:0;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .qty-btn:hover{background:rgba(255,255,255,.05)}
 .qty-val{flex:1;text-align:center;font-size:13px;font-weight:700}
-.detail-buy-btn{width:100%;height:44px;background:var(--red);color:#fff;border:0;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
+
+.detail-buy-btn{
+  width:100%;height:44px;background:var(--red);color:#fff;border:0;border-radius:10px;
+  font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s
+}
 .detail-buy-btn:hover{background:var(--red-hover)}
 .detail-cart-hint{text-align:center;font-size:10px;color:var(--muted);margin-top:8px}
+
 .cart-product{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#15151b;margin-bottom:14px}
 .cart-product-img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#1c1c22;flex-shrink:0}
 .cart-product-info{flex:1;min-width:0}
 .cart-product-name{font-size:12px;font-weight:700;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cart-product-meta{margin-top:3px;font-size:10px;color:var(--muted)}
 .cart-product-price{margin-top:4px;font-size:13px;font-weight:800;color:#fff}
+
 .payment-method{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1px solid rgba(217,31,50,.45);border-radius:10px;background:rgba(217,31,50,.08);margin-bottom:14px}
 .payment-method-icon{width:26px;height:26px;border-radius:6px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
 .payment-method-text strong{display:block;font-size:12px}
 .payment-method-text span{font-size:10px;color:var(--muted)}
+
 .field-group{margin-bottom:10px}
 .field-label{display:block;margin-bottom:5px;font-size:11px;font-weight:700;color:#ddd8df}
 .email-input{width:100%;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;background:#09090c;font-size:12px;transition:border-color .2s}
 .email-input:focus{border-color:var(--red);outline:none}
 .email-input::placeholder{color:#5c5862}
 .form-error{margin-top:6px;color:#ff8a95;font-size:10px;min-height:14px}
-.primary-btn{width:100%;min-height:44px;border:0;border-radius:10px;color:#fff;background:var(--red);font-size:12px;font-weight:800;cursor:pointer;transition:background .2s,transform .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+
+.primary-btn{
+  width:100%;min-height:44px;border:0;border-radius:10px;color:#fff;
+  background:var(--red);font-size:12px;font-weight:800;cursor:pointer;
+  transition:background .2s,transform .15s;display:flex;align-items:center;justify-content:center;gap:8px
+}
 .primary-btn:hover{background:var(--red-hover)}
 .primary-btn:disabled{opacity:.55;cursor:not-allowed}
+
 .pix-timer{text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;letter-spacing:.5px}
 .qr-box{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px;margin:0 auto 12px;width:fit-content}
 #pixQr img,#pixQr canvas{display:block;max-width:170px;height:auto}
 .pix-copy-row{display:flex;gap:6px;margin-bottom:6px}
-.pix-code{flex:1;min-height:42px;resize:none;padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.3;overflow:hidden}
+.pix-code{
+  flex:1;min-height:42px;resize:none;padding:8px 10px;
+  border:1px solid var(--line);border-radius:9px;color:#e9e5eb;background:#09090c;font-size:10px;line-height:1.3;overflow:hidden
+}
 .copy-btn{flex-shrink:0;padding:0 14px;border:0;border-radius:9px;background:#1a1a20;color:#fff;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
 .copy-btn:hover{background:#25252d}
 .copy-feedback{min-height:16px;font-size:10px;color:var(--green);margin-bottom:10px}
+
 .order-resume{border:1px solid var(--line);border-radius:10px;background:#15151b;padding:12px;margin-bottom:14px}
 .order-resume-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-size:11px;margin-bottom:6px}
 .order-resume-row:last-child{margin-bottom:0}
@@ -189,6 +265,7 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .order-resume-total{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .order-resume-total span{font-size:11px;color:var(--muted)}
 .order-resume-total strong{font-size:16px;font-weight:850;color:#fff}
+
 .how-to-pay{background:#15151b;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:14px}
 .how-to-pay h4{margin:0 0 8px;font-size:11px;font-weight:800;color:#ddd}
 .how-to-pay ol{margin:0;padding-left:16px;font-size:10px;color:var(--muted);line-height:1.6}
@@ -197,6 +274,7 @@ footer{padding:24px 14px;color:#77727b;text-align:center;font-size:10px;line-hei
 .waiting-note{text-align:center;font-size:10px;color:#c9a35a;margin-top:10px;line-height:1.4}
 .secondary-btn{width:100%;min-height:38px;margin-top:8px;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;background:#1a1a20;font-size:11px;font-weight:700;cursor:pointer}
 .secondary-btn:hover{background:#22222a}
+
 @media(max-width:480px){main{padding:18px 11px 28px}.products{gap:10px}}
 @media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -555,13 +633,69 @@ function startTimer(){
     const h = String(Math.floor(total / 3600)).padStart(2,'0');
     const m = String(Math.floor((total % 3600) / 60)).padStart(2,'0');
     const s = String(total % 60).padStart(2,'0');
-    el.textContent = `${h}:${m}:${s}`; if(total <= 0){ clearInterval(timerInterval); return; } total--; }  tick(); timerInterval = setInterval(tick,1000); }  function startButtonCountdown(){ const btn = document.getElementById('btnPaid'); countdownSeconds = 10; btn.disabled = true; btn.textContent = `Aguarde ${countdownSeconds}s`;
+    el.textContent = `${h}:${m}:${s}`;
+    if(total <= 0){
+      clearInterval(timerInterval);
+      return;
+    }
+    total--;
+  }
+
+  tick();
+  timerInterval = setInterval(tick,1000);
+}
+
+function startButtonCountdown(){
+  const btn = document.getElementById('btnPaid');
+  countdownSeconds = 10;
+  btn.disabled = true;
+  btn.textContent = `Aguarde ${countdownSeconds}s`;
 
   clearInterval(countdownInterval);
   countdownInterval = setInterval(() => {
     countdownSeconds--;
     if(countdownSeconds > 0){
-      btn.textContent = `Aguarde ${countdownSeconds}s`; }else{ clearInterval(countdownInterval); btn.textContent = 'Já paguei'; btn.disabled = false; } },1000); }  function generatePayment(){ if(!activeProduct) return;  const email = document.getElementById('customerEmail').value.trim(); const confirm = document.getElementById('confirmEmail').value.trim(); const error = document.getElementById('formError'); error.textContent = '';  if(!email \vert{}\vert{} !confirm){ error.textContent = 'Preencha os dois campos de e-mail.'; return; }  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ error.textContent = 'Digite um endereço de e-mail válido.'; return; }  if(email.toLowerCase() !== confirm.toLowerCase()){ error.textContent = 'Os e-mails não são iguais. Confira e tente novamente.'; return; }  const unitAmount = productPrice(activeProduct); const totalAmount = unitAmount * productQuantity;  try{ currentPixPayload = buildPixPayload(totalAmount);  const now = new Date(); const dateFormatted = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} às ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      btn.textContent = `Aguarde ${countdownSeconds}s`;
+    }else{
+      clearInterval(countdownInterval);
+      btn.textContent = 'Já paguei';
+      btn.disabled = false;
+    }
+  },1000);
+}
+
+function generatePayment(){
+  if(!activeProduct) return;
+
+  const email = document.getElementById('customerEmail').value.trim();
+  const confirm = document.getElementById('confirmEmail').value.trim();
+  const error = document.getElementById('formError');
+  error.textContent = '';
+
+  if(!email || !confirm){
+    error.textContent = 'Preencha os dois campos de e-mail.';
+    return;
+  }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    error.textContent = 'Digite um endereço de e-mail válido.';
+    return;
+  }
+
+  if(email.toLowerCase() !== confirm.toLowerCase()){
+    error.textContent = 'Os e-mails não são iguais. Confira e tente novamente.';
+    return;
+  }
+
+  const unitAmount = productPrice(activeProduct);
+  const totalAmount = unitAmount * productQuantity;
+
+  try{
+    currentPixPayload = buildPixPayload(totalAmount);
+
+    const now = new Date();
+    const dateFormatted =
+      `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} às ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
     const txId = '#' + Math.random().toString(16).slice(2,10) + '-' +
       Math.random().toString(16).slice(2,6) + '-...';
 
@@ -631,7 +765,6 @@ function markAsPaid(){
   },4000);
 }
 
-/* CARTÃO DO PRODUTO COM SÍMBOLO PIX 10x10px */
 function renderProduct(product,index){
   const price = Number(product.price);
   const promo = product.promo_price == null ? null : Number(product.promo_price);
@@ -658,7 +791,8 @@ function renderProduct(product,index){
 
   const priceLineHtml = hasPromo ? `
     <div class="price-line">
-      <span class="old">${formatPrice(price)}</span>${discountBadge}
+      <span class="old">${formatPrice(price)}</span>
+      ${discountBadge}
     </div>` : `<div class="price-line" style="min-height:0;margin-top:4px;"></div>`;
 
   const card = document.createElement('div');
@@ -667,9 +801,65 @@ function renderProduct(product,index){
   card.innerHTML = `
     ${imageHtml}
     <div class="info">
-      <div class="name">${name}</div>${priceLineHtml}
+      <div class="name">${name}</div>
+      ${priceLineHtml}
       <div class="price-row-flex">
         <span class="price">${formatPrice(finalPrice)}</span>
         <span class="pix-tag-inline">À vista no Pix</span>
         <span class="pix-symbol" aria-label="Pix">
-          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAKAAIBAREBAhEVRBP/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKC4qNUZLVVNTVVdlh4hYaWXh4pGRökKCIpKDc3TWU3QT4pXE5PXVRXU1ZXV2dkZWWloZHiZ6ilpcarq6mp6fyTl6ent8vXP1hzci4+Pk8evk5iZ6qbmJygpr6mp6bm5irutr6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub2mb6m5tLax8pMXV9kZWRma2mp6m5ub2mp6dXZ3m5ub
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAAV+klEQVR42uWdf5BU1ZXHz7nvvf71fvSAAwIugpVoqoIaMe6q69YicX4AyijMTOvyU9BgttzUFnFTlbV2t5nK7ubHlrKu2WwgQYZfaroZxhkUZmBwmCQbTSSuippNYjaACURAme73Xne/H/ee/aO75wcMwsB096TSFDVQPdPz7uedc+8933POfQjj5NWcSEjJWIwDAKze98ItFvH7uMA7OdJ1gmgiAQFj+BED/JWM0Kf60N66oPG1IT8rAIAqPQ6sOEmi/DUg0sqXdt6RCUh/7wioY0FFEZyD8DmQ4IAEgBIDlGVgkgQi53oBxno07n2tdX7zD4d+TiWHwyr5y+PxOANEonXr8IE9yW+mgsEfeYHg3Zz7ipfJcuG4AnxORUTkCxKOK7xMlnPBFT+ozO8PBH8Q27vr32jdOrgREisfj7I/SQuPxOGtpaRFP7Xkq+CP8k50iqt+T6zcFkCBEkC7OuIELDAgaqDCaZ1ouzAunmlrmrcsXP/qMBWhxwfPPm0NtTjReEpta7KctDJOXSZg3yAlFDYZbZc33QWlhJqKxyMOOhw1OMDqEWYYJyyVaBqDhp0xOqVvOOq+1em3gi3NLSIirh/lgpyzw8Ve0QqlHnpS/dMs+xVCH8QNSQwc70zEwfaVgfeyxbbktllYGpjzlMAABkTHZTpg9qpOZYdHpnJSyVld3Np6odQtXq/FTavxw3Pz9UlN1U2ueqXnPMmNkZ7+0NlRMqKxfMp556Knh4yg0dpBp1Xsr0gTG5VPtwZEz2+k2fa2rN2+5HZZ1TsWxuPkXvIE2tc1OmjqxfssQMgvxAVJclO9MzovUKisTzE7StDo3bXvlgjq/qbvq5Gao8b0slgqlhzmVKNDqFqdl0r7yFCuRLhNgnwlquantSJtNzmppJqKxyMUOz1ayqXFcylvubKjN2+5HZZ1Wp07k1YfnZ34L8alP8wOQjT1gkyWc0LMS5y8nO5UeO5Mh7v6P4vP3bW6Gv7Z2pC03U7N20+5Gv7b2pG2Z14/5r196+fNf3Yc/J2s9O1HbfL3OQyD22O0q7a/2X+p5F7G1989/f9l+s/P3/P778917N4Zz6+P20c/hY63G3W/bEev3e/7Gv7s1b/a36P9O/795jJ36n133v9w/s/b8fvMv9/79/1N/wP2v25+q8z+v2u8O3+P1P1/e6O/6f2e+s/1n/u8/uf39+21+192v2++r+P6vP2P9+88/fns/fns/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/fne/f9P7//wD//w==" alt="">
+        </span>
+      </div>
+      <div class="buttons">
+        <button class="buy" type="button">
+          <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Comprar agora
+        </button>
+      </div>
+    </div>
+  `;
+
+  card.addEventListener('click',() => openProductDetail(product));
+
+  const buyButton = card.querySelector('.buy');
+  buyButton.addEventListener('click',(event) => {
+    event.stopPropagation();
+    openProductDetail(product);
+  });
+
+  return card;
+}
+
+async function loadProducts(){
+  const container = document.getElementById('products');
+
+  try{
+    const {data,error} = await supabaseClient
+      .from('products')
+      .select('*')
+      .order('id',{ascending:false});
+
+    if(error) throw error;
+
+    container.innerHTML = '';
+
+    if(!data || data.length === 0){
+      container.innerHTML =
+        '<div class="status-message">Nenhum produto cadastrado no momento.</div>';
+      return;
+    }
+
+    data.forEach((product,index) => {
+      container.appendChild(renderProduct(product,index));
+    });
+  }catch(err){
+    console.error(err);
+    container.innerHTML =
+      '<div class="status-message">Erro ao carregar os produtos. Verifique sua conexão ou banco de dados.</div>';
+  }
+}
+
+loadProducts();
+</script>
+</body>
+</html>
